@@ -1,0 +1,109 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. Início e Catálogo de Imóveis - ImobGestão — Initial Screen
+2. Detalhes do Imóvel
+3. Manutenção e Chamados
+4. Minhas Faturas
+5. Agendamento de Vistoria
+6. Cadastro de Imóvel
+7. Recuperação de Senha
+8. Contratos de Locação Ativos
+9. Autenticação - Login e Cadastro
+10. Gestão Unificada de Vistoria e Emissão de Laudo
+11. Gestão Financeira e Repasses
+
+### Navigation Flow
+- Gestão Financeira e Repasses:
+  - Element (xpath: `//header//nav//a[@data-path='imoveis']`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='gestao-unificada-de-vistoria-e-emissao-de-laudo']`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='manutencao']`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='cadastro-imovel']`) → Cadastro de Imóvel (none transition)
+  - Element (xpath: `//header//button[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//span[contains(text(), 'Laudo #LAU-2024-8842 Homologado')]`) → Gestão Unificada de Vistoria e Emissão de Laudo (push transition)
+- Autenticação - Login e Cadastro:
+  - Element (xpath: `//header//a[contains(@class, 'group')]`) → Início e Catálogo de Imóveis - ImobGestão (push_back transition)
+  - Element (xpath: `//a[contains(text(), 'esqueci minha senha')]`) → Recuperação de Senha (push transition)
+  - Element (xpath: `//button[@type='submit' and contains(., 'LOGIN')]`) → Início e Catálogo de Imóveis - ImobGestão (push transition)
+  - Element (xpath: `//button[contains(., 'Google')]`) → Início e Catálogo de Imóveis - ImobGestão (push transition)
+  - Element (xpath: `//button[contains(., 'Gov.br')]`) → Início e Catálogo de Imóveis - ImobGestão (push transition)
+  - Element (xpath: `//button[@type='submit' and contains(., 'CRIAR CONTA')]`) → Início e Catálogo de Imóveis - ImobGestão (push transition)
+- Gestão Unificada de Vistoria e Emissão de Laudo:
+  - Element (xpath: `//header//nav//a[contains(text(), 'Imóveis')]`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Minhas Faturas')]`) → Minhas Faturas (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Vistorias')]`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Manutenção')]`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Cadastrar Imóvel')]`) → Cadastro de Imóvel (none transition)
+  - Element (xpath: `//header//button[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//span[contains(text(), 'Vistorias') and contains(@class, 'cursor-pointer')]`) → Agendamento de Vistoria (push_back transition)
+- Cadastro de Imóvel:
+  - Element (xpath: `//header//nav//a[contains(text(), 'Imóveis')]`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Minhas Faturas')]`) → Minhas Faturas (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Vistorias')]`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Manutenção')]`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//button[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//button[contains(text(), 'Cancelar')]`) → Início e Catálogo de Imóveis - ImobGestão (push_back transition)
+- Agendamento de Vistoria:
+  - Element (xpath: `//header//nav//a[contains(text(), 'Imóveis')]`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Minhas Faturas')]`) → Minhas Faturas (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Manutenção')]`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Cadastrar Imóvel')]`) → Cadastro de Imóvel (none transition)
+  - Element (xpath: `//header//button[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//button[contains(., 'Agendar vistoria')]`) → Gestão Unificada de Vistoria e Emissão de Laudo (push transition)
+  - Element (xpath: `//div[contains(., 'Apto 402 - Edifício Bellas Artes')]//button[contains(text(), 'Laudo')]`) → Gestão Unificada de Vistoria e Emissão de Laudo (push transition)
+- Manutenção e Chamados:
+  - Element (xpath: `//header//nav//a[contains(text(), 'Imóveis')]`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Minhas Faturas')]`) → Minhas Faturas (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Vistorias')]`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Cadastrar Imóvel')]`) → Cadastro de Imóvel (none transition)
+  - Element (xpath: `//header//button[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+- Detalhes do Imóvel:
+  - Element (xpath: `//header//nav//a[contains(text(), 'Imóveis')]`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Minhas Faturas')]`) → Minhas Faturas (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Vistorias')]`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Manutenção')]`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Cadastrar Imóvel')]`) → Cadastro de Imóvel (none transition)
+  - Element (xpath: `//header//button[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//a[contains(text(), 'Voltar aos Imóveis')]`) → Início e Catálogo de Imóveis - ImobGestão (push_back transition)
+  - Element (xpath: `//a[contains(@class, 'sm:col-span-2') and contains(., 'Agendar Vistoria')]`) → Agendamento de Vistoria (push transition)
+- Minhas Faturas:
+  - Element (xpath: `//header//nav//a[contains(text(), 'Imóveis')]`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Vistorias')]`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Contratos')]`) → Contratos de Locação Ativos (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Manutenção')]`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Financeiro')]`) → Gestão Financeira e Repasses (none transition)
+  - Element (xpath: `//header//button[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//a[contains(., 'Acessar Visão Financeiro')]`) → Gestão Financeira e Repasses (push transition)
+  - Element (xpath: `//a[contains(., 'Voltar para Contratos Ativos')]`) → Contratos de Locação Ativos (push_back transition)
+  - Element (xpath: `//a[contains(., 'Solicitar Reparo / Manutenção')]`) → Manutenção e Chamados (push transition)
+- Recuperação de Senha:
+  - Element (xpath: `//a[contains(., 'Voltar para a tela de Login')]`) → Autenticação - Login e Cadastro (push_back transition)
+- Início e Catálogo de Imóveis - ImobGestão:
+  - Element (xpath: `//header//nav//a[contains(text(), 'Minhas Faturas')]`) → Minhas Faturas (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Vistorias')]`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Manutenção')]`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//nav//a[contains(text(), 'Cadastrar Imóvel')]`) → Cadastro de Imóvel (none transition)
+  - Element (xpath: `//header//a[contains(@title, 'Acessar Perfil / Login')]`) → Autenticação - Login e Cadastro (push transition)
+  - Element (xpath: `//header//a[@aria-label='Sair do Sistema']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//div[contains(@class, 'group')]//h3[contains(text(), 'Casa Moderna com Ambientes Integrados')]/ancestor::div[contains(@class, 'group')]//a[contains(., 'Ver Detalhes')]`) → Detalhes do Imóvel (push transition)
+  - Element (xpath: `//div[contains(@class, 'group')]//h3[contains(text(), 'Casa Moderna com Ambientes Integrados')]/ancestor::div[contains(@class, 'group')]//a[contains(., 'Agendar Vistoria')]`) → Agendamento de Vistoria (push transition)
+  - Element (xpath: `//section[contains(@class, 'bg-gradient-to-r')]//a[contains(text(), 'Cadastrar Imóvel')]`) → Cadastro de Imóvel (push transition)
+  - Element (xpath: `//footer//a[contains(text(), 'Minhas Faturas')]`) → Minhas Faturas (none transition)
+  - Element (xpath: `//footer//a[contains(text(), 'Vistorias')]`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//footer//a[contains(text(), 'Manutenção')]`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//footer//a[contains(text(), 'Cadastrar Imóvel')]`) → Cadastro de Imóvel (none transition)
+  - Element (xpath: `//footer//a[contains(text(), 'Entrar / Acesso')]`) → Autenticação - Login e Cadastro (push transition)
+- Contratos de Locação Ativos:
+  - Element (xpath: `//header//nav//a[@data-path='imoveis']`) → Início e Catálogo de Imóveis - ImobGestão (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='minhas-faturas']`) → Minhas Faturas (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='vistorias']`) → Agendamento de Vistoria (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='manutencao']`) → Manutenção e Chamados (none transition)
+  - Element (xpath: `//header//nav//a[@data-path='financeiro']`) → Gestão Financeira e Repasses (none transition)
+  - Element (xpath: `//header//a[@data-path='cadastrar-imovel']`) → Cadastro de Imóvel (push transition)
+  - Element (xpath: `//header//a[@data-path='login']`) → Autenticação - Login e Cadastro (push_back transition)
+  - Element (xpath: `//tr[contains(., '#CT-2024-11')]//span[contains(text(), '#VST-2024-8842')]/ancestor::span`) → Gestão Unificada de Vistoria e Emissão de Laudo (push transition)
+  - Element (xpath: `//aside[@id='contractDrawer']//a[contains(text(), 'Ver Laudo')]`) → Gestão Unificada de Vistoria e Emissão de Laudo (push transition)
+
+Make sure the screen are connected as defined in the navigation flow.

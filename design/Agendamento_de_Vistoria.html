@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed-variant":"#00513c","inverse-on-surface":"#eff1f3","secondary-container":"#8bf3cb","surface-bright":"#f8f9fb","primary-fixed":"#d3e4fb","inverse-surface":"#2d3133","on-primary-fixed-variant":"#38485b","background":"#f8f9fb","surface-container-low":"#f2f4f6","on-error-container":"#93000a","primary-container":"#132435","outline-variant":"#c4c6cd","inverse-primary":"#b7c8df","surface-dim":"#d8dadc","surface-container-high":"#e6e8ea","on-tertiary-fixed-variant":"#2d486d","tertiary-container":"#012347","on-surface":"#191c1e","on-tertiary-container":"#718bb5","primary-fixed-dim":"#b7c8df","tertiary":"#000d21","primary":"#000e1d","surface-container-highest":"#e0e3e5","on-primary":"#ffffff","surface":"#f8f9fb","tertiary-fixed":"#d5e3ff","secondary":"#006c50","secondary-fixed":"#8ef6ce","on-secondary-fixed":"#002116","surface-variant":"#e0e3e5","on-tertiary-fixed":"#001c3b","on-error":"#ffffff","error":"#ba1a1a","on-surface-variant":"#44474c","on-primary-fixed":"#0b1d2d","surface-tint":"#4f6073","on-primary-container":"#7b8ca0","on-background":"#191c1e","on-tertiary":"#ffffff","outline":"#74777d","secondary-fixed-dim":"#72dab2","tertiary-fixed-dim":"#adc8f5","on-secondary-container":"#007054","error-container":"#ffdad6","on-secondary":"#ffffff","surface-container":"#eceef0","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","space-md":"1rem","space-lg":"1.5rem","gutter-mobile":"0.75rem","gutter":"1.5rem","margin":"2rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-primary-container text-on-primary shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="h-16 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="ImobGestao Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBDhRS-HvKNfDdxpeLbLCLb97hK7kmehDeIvrLZVnIeD_FMfsIxEV4Yb1QvYwwj-cO_Lz2jYvxMmlTwHh_JWHIgOApCQ3aV7AeCkFd1xqxQhwU2aZh5qCuzzgZJIuGRjcVztEFEyH05UsyJK0VMQm4x_AiTgw85NHzqsqA_i5xUnFKyYUjVqvbHhtaYzaU5Uq1xJ16V8tbVG-uTntJF63l_5MPTtCLjggGMQXaClpPQYg"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">ImobGestão</span><span class="font-label-sm text-label-sm text-on-primary-container tracking-wider uppercase">Locação &amp; Gestão</span></div></div></div><nav class="hidden xl:flex items-center gap-space-sm" data-active-classes="text-on-primary bg-primary rounded-lg font-label-lg"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="imoveis">Imóveis</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="faturas">Minhas Faturas</a><a aria-current="page" class="px-space-md py-space-xs transition-all text-on-primary bg-primary rounded-lg font-label-lg" href="#" data-path="vistorias">Vistorias</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="manutencao">Manutenção</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="cadastro-imovel">Cadastrar Imóvel</a></nav><div class="flex items-center gap-space-md"><button aria-label="Notificações e Chamados" class="relative p-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-fixed"></span></button><div class="h-5 w-[1px] bg-primary"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-sm text-label-sm text-on-primary leading-tight">Gestor Operacional</span><span class="font-body-sm text-body-sm text-on-primary-container leading-tight">gestor@imobgestao.com</span></div></div><button aria-label="Sair do Sistema" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-all font-label-sm text-label-sm" type="button"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden lg:inline">Sair</span></button></div></div></header><div><main class="w-full min-h-screen pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Sub-header bar matching corporate green wireframe strip -->
+<div class="w-full bg-secondary text-on-secondary px-margin py-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-secondary">Agendamento de Vistoria</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs text-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">domain_verification</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed">Módulo Operacional Imobiliário</span>
+</div>
+<button class="xl:hidden px-space-md py-space-xs rounded bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all" onclick="document.getElementById('form-agendamento').scrollIntoView({behavior: 'smooth'})" type="button">
+        Novo Agendamento
+      </button>
+</div>
+</div>
+<div class="w-full px-margin py-space-lg">
+<!-- Top KPI ribbon for scheduling operations -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md mb-space-lg">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Agendadas este mês</span>
+<span class="font-headline-lg text-headline-lg text-primary mt-space-xs">28</span>
+<span class="font-body-sm text-body-sm text-secondary flex items-center gap-space-xs mt-space-xs">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +14% vs. mês anterior
+          </span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Vistorias de Entrada</span>
+<span class="font-headline-lg text-headline-lg text-primary mt-space-xs">19</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Novos contratos ativos</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[24px]">login</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Vistorias de Saída</span>
+<span class="font-headline-lg text-headline-lg text-primary mt-space-xs">7</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Rescisões e checkouts</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[24px]">logout</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Taxa de Conclusão</span>
+<span class="font-headline-lg text-headline-lg text-secondary mt-space-xs">96.4%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Relatórios assinados digitalmente</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">verified</span>
+</div>
+</div>
+</div>
+<!-- Main Workspace: Calendar (Left/Center) + Dedicated Scheduling Form (Right) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Left / Center: Interactive Calendar & Inspection Ledger (8 Cols) -->
+<div class="xl:col-span-7 flex flex-col gap-space-lg">
+<!-- Calendar Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Calendar Control Bar -->
+<div class="p-space-lg bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<button class="w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-highest text-on-surface flex items-center justify-center transition-colors" title="Mês Anterior" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-surface-container hover:bg-surface-container-highest text-on-surface flex items-center justify-center transition-colors" title="Próximo Mês" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<div>
+<span class="font-headline-md text-headline-md text-primary font-bold">Outubro 2024</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant ml-space-xs">(24 dias úteis disponíveis)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> 18 Livres
+              </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 10 Ocupados
+              </span>
+<button class="px-space-sm py-1.5 rounded text-primary bg-surface hover:bg-surface-container font-label-md text-label-md transition-colors" type="button">
+                Hoje
+              </button>
+</div>
+</div>
+<!-- Calendar Grid Header -->
+<div class="grid grid-cols-7 text-center py-space-sm bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md font-semibold">
+<div class="py-1">Dom</div>
+<div class="py-1">Seg</div>
+<div class="py-1">Ter</div>
+<div class="py-1">Qua</div>
+<div class="py-1">Qui</div>
+<div class="py-1">Sex</div>
+<div class="py-1">Sáb</div>
+</div>
+<!-- Days Cells -->
+<div class="grid grid-cols-7 gap-px bg-surface-container-low p-px">
+<!-- Prev Month Days -->
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest opacity-40 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">29</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest opacity-40 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">30</span>
+</div>
+<!-- Current Month Days -->
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">01</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  09:30 • Entr. #402
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">02</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] leading-tight truncate">
+                  14:00 • Periódica
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">03</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">04</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  10:30 • Saída #118
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">05</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">06</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">07</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  09:00 • Entr. #12A
+                </div>
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  15:00 • Entr. #503
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">08</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">09</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] leading-tight truncate">
+                  16:00 • Periódica
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">10</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  11:00 • Vistoria VIP
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">11</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">12</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">13</span>
+</div>
+<!-- Target selected date: 14 -->
+<div class="min-h-[78px] p-space-xs bg-surface-container-highest shadow-inner flex flex-col justify-between group cursor-pointer relative"><div class="flex items-center justify-between"><span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">14</span><span class="font-label-sm text-[10px] uppercase font-bold text-secondary">Selecionado</span></div><div class="space-y-1"><div class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-[10px] leading-tight truncate font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error shrink-0"></span> 09:00 Conflito / Ocupado</div><div class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-primary font-label-sm text-[10px] leading-tight truncate font-medium shadow-xs">2 Horários Livres (11:30, 14h)</div></div></div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">15</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  14:30 • Saída #204
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">16</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  10:00 • Entr. #710
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">17</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">18</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  09:00 • Entr. #102
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">19</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">20</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">21</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">22</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  11:30 • Entr. #99
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">23</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">24</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-[10px] leading-tight truncate">
+                  15:00 • Periódica
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">25</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">26</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">27</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">28</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  10:30 • Entr. #304
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">29</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">30</span>
+<div class="space-y-1">
+<div class="px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-[10px] leading-tight truncate font-semibold">
+                  16:30 • Saída #81
+                </div>
+</div>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest flex flex-col justify-between hover:bg-surface-container-low transition-colors group cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface font-medium">31</span>
+</div>
+<!-- Next month overflow -->
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest opacity-40 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">01</span>
+</div>
+<div class="min-h-[78px] p-space-xs bg-surface-container-lowest opacity-40 flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">02</span>
+</div>
+</div>
+</div>
+<!-- Recent Confirmed Inspections Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">checklist</span>
+<span class="font-headline-sm text-headline-sm text-primary">Vistorias Recentes Confirmadas</span>
+</div>
+<a class="font-label-md text-label-md text-secondary hover:text-on-secondary-container transition-colors flex items-center gap-space-xs" href="#">
+              Ver Histórico Completo <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="space-y-space-sm">
+<!-- Inspection Card Item 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">apartment</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-primary">Apto 402 - Edifício Bellas Artes</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Locatário: Mariana Vasconcelos • Vistoriador: Carlos Mendes</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md w-full sm:w-auto justify-between sm:justify-end">
+<div class="flex flex-col sm:items-end">
+<span class="font-label-sm text-label-sm text-primary font-semibold">14 Out 2024, 09:00</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-secondary font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Vistoria de Entrada
+                  </span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface text-on-surface hover:bg-surface-container-highest font-label-sm text-label-sm transition-colors" title="Ver Laudo" type="button">
+                  Laudo
+                </button>
+</div>
+</div>
+<!-- Inspection Card Item 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">house</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-primary">Sobrado Alphaville - Lote 14</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Locatário: Rodrigo Siqueira • Vistoriadora: Ana Paula Ramos</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md w-full sm:w-auto justify-between sm:justify-end">
+<div class="flex flex-col sm:items-end">
+<span class="font-label-sm text-label-sm text-primary font-semibold">15 Out 2024, 14:30</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-error font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Vistoria de Saída
+                  </span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface text-on-surface hover:bg-surface-container-highest font-label-sm text-label-sm transition-colors" title="Ver Laudo" type="button">
+                  Laudo
+                </button>
+</div>
+</div>
+<!-- Inspection Card Item 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">storefront</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-primary">Sala Comercial 805 - Tower Corporate</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Locatário: Tech Solutions Ltda • Vistoriador: Marcos Peixoto</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md w-full sm:w-auto justify-between sm:justify-end">
+<div class="flex flex-col sm:items-end">
+<span class="font-label-sm text-label-sm text-primary font-semibold">16 Out 2024, 10:00</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-[11px] text-on-surface-variant font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Vistoria Periódica
+                  </span>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface text-on-surface hover:bg-surface-container-highest font-label-sm text-label-sm transition-colors" title="Ver Laudo" type="button">
+                  Laudo
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Novo Agendamento de Vistoria (Wireframe Modal/Card - 5 Cols) -->
+<div class="xl:col-span-5 flex flex-col" id="form-agendamento">
+<div class="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden">
+<!-- Wireframe-authentic Header Banner (Muted corporate navy-gray) -->
+<div class="bg-surface-tint text-on-primary px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[22px]">calendar_add_on</span>
+<h2 class="font-headline-sm text-headline-sm text-on-primary font-semibold">Novo agendamento de vistoria</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm">
+              Etapa 1/1
+            </span>
+</div>
+<!-- Form Body -->
+<form class="p-space-lg flex flex-col gap-space-md" onsubmit="event.preventDefault(); alert('Vistoria agendada com sucesso! Notificação enviada para vistoriador e inquilino.');"><div class="p-space-md rounded-xl bg-error-container text-on-error-container flex items-start gap-space-sm shadow-sm"><span class="material-symbols-outlined text-[24px] text-error shrink-0 mt-0.5">warning</span><div class="flex flex-col gap-1"><div class="flex items-center gap-2"><span class="font-label-lg text-label-lg font-bold text-error">Atenção: Conflito de Horário Detectado!</span><span class="px-2 py-0.5 rounded bg-error text-on-error font-label-sm text-[10px] uppercase font-bold">Sobreposição</span></div><p class="font-body-sm text-body-sm text-on-error-container leading-tight">O vistoriador <strong>Carlos Mendes</strong> já possui uma vistoria agendada para o Imóvel <strong>Apto 402</strong> às <strong>09:00</strong> neste mesmo dia. Selecione outro horário disponível (ex: <strong>11:30</strong> ou <strong>14:00</strong>) ou outro profissional credenciado.</p></div></div>
+<!-- Contrato de Locação Ativo -->
+<div class="flex flex-col gap-1.5"><div class="flex items-center justify-between"><label class="font-label-lg text-label-lg text-primary font-bold flex items-center gap-1" for="contrato">Contrato de locação ativo <span class="text-error">*</span></label><span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-semibold">Contrato Vigente #CT-2024-11</span></div><div class="relative"><select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded px-3 py-2.5 appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-xs pr-10 cursor-pointer" id="contrato"><option value="ctr-881" selected="">CTR-8819 • Apto 102 - Residencial Flores (Lucas Prado)</option><option value="ctr-902">CTR-9021 • Casa 4 - Bosque da Serra (Fernanda Lima)</option><option value="ctr-933">CTR-9334 • Sala 301 - Prime Business (Silva &amp; Cia)</option><option value="ctr-950">CTR-9502 • Studio 18 - Vila Madalena (Beatriz Costa)</option></select><div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span></div></div><span class="font-body-sm text-body-sm text-on-surface-variant">São exibidos apenas contratos vigentes com vistorias pendentes (campo obrigatório).</span></div>
+<!-- Tipo de Vistoria (Radio options from wireframe) -->
+<div class="flex flex-col gap-2 pt-space-xs">
+<span class="font-label-lg text-label-lg text-primary font-bold">Tipo de vistoria (Entrada ou Saída) <span class="text-error">*</span></span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<!-- Option 1: Entrada -->
+<label class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+<input checked="" class="w-4 h-4 text-secondary accent-secondary focus:ring-secondary cursor-pointer" name="tipo_vistoria" type="radio" value="entrada">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold group-hover:text-secondary transition-colors">Vistoria de entrada</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Início da vigência</span>
+</div>
+</label>
+<!-- Option 2: Saída -->
+<label class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+<input class="w-4 h-4 text-secondary accent-secondary focus:ring-secondary cursor-pointer" name="tipo_vistoria" type="radio" value="saida">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold group-hover:text-secondary transition-colors">Vistoria de saída</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Entrega das chaves</span>
+</div>
+</label>
+<!-- Option 3: Periódica / Rotina -->
+<label class="sm:col-span-2 flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group">
+<input class="w-4 h-4 text-secondary accent-secondary focus:ring-secondary cursor-pointer" name="tipo_vistoria" type="radio" value="periodica">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold group-hover:text-secondary transition-colors">Vistoria periódica de manutenção</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Checagem de integridade e reparos contratados</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Vistoriador -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<label class="font-label-lg text-label-lg text-primary font-bold" for="vistoriador">Vistoriador credenciado <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded px-3 py-2.5 appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-xs pr-10 cursor-pointer" id="vistoriador"><option value="carlos" selected="">Carlos Mendes (Engenheiro Civil - CREA 92819) - Ocupado 09:00</option><option value="ana">Ana Paula Ramos (Técnica em Edificações) - Disponível</option><option value="marcos">Marcos Peixoto (Perito Avaliador Imobiliário) - Disponível</option><option value="empresa_terceirizada">Vistorias Express Terceirizada - Disponível</option></select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+<!-- Data e Horário (Triple Dropdown + Time Slot Selector as in wireframe) -->
+<div class="flex flex-col gap-2 pt-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-primary font-bold">Data e horário <span class="text-error">*</span></label>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Sincronizado com calendário</span>
+</div>
+<!-- Day, Month, Year selects in wireframe layout -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Dia -->
+<div class="relative">
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded px-3 py-2 appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-xs pr-8 cursor-pointer">
+<option selected="" value="14">14</option>
+<option value="15">15</option>
+<option value="16">16</option>
+<option value="17">17</option>
+<option value="18">18</option>
+<option value="19">19</option>
+<option value="20">20</option>
+<option value="21">21</option>
+<option value="22">22</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</div>
+</div>
+<!-- Mês -->
+<div class="relative">
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded px-3 py-2 appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-xs pr-8 cursor-pointer">
+<option selected="" value="10">Outubro</option>
+<option value="11">Novembro</option>
+<option value="12">Dezembro</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</div>
+</div>
+<!-- Ano -->
+<div class="relative">
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded px-3 py-2 appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-xs pr-8 cursor-pointer">
+<option selected="" value="2024">2024</option>
+<option value="2025">2025</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+<!-- Time Selector Dropdown from wireframe -->
+<div class="relative mt-space-xs">
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded px-3 py-2.5 appearance-none focus:outline-none focus:bg-surface-container-low transition-colors shadow-xs pr-10 cursor-pointer"><option value="09:00" selected="">⚠️ 09:00 (Conflito: Carlos Mendes ocupado no Apto 402)</option><option value="10:30">10:30 (Manhã • Quase esgotado)</option><option value="11:30">11:30 (Manhã • Livre recomendado)</option><option value="14:00">14:00 (Tarde • Livre recomendado)</option><option value="16:00">16:00 (Tarde • Livre)</option></select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+</div>
+</div>
+<!-- Optional Observations Field -->
+<div class="flex flex-col gap-1 pt-space-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="observacoes">
+                Observações para a equipe (opcional)
+              </label>
+<textarea class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded p-2.5 focus:outline-none focus:bg-surface-container-low transition-colors shadow-xs resize-none" id="observacoes" placeholder="Ex: Chaves estão na portaria com o síndico Sr. Mário..." rows="2"></textarea>
+</div>
+<!-- Wireframe Confirmation Buttons Section -->
+<div class="flex items-center justify-between gap-space-md pt-space-md mt-space-xs bg-surface-container-low -mx-space-lg -mb-space-lg px-space-lg py-space-md">
+<button class="px-space-lg py-2.5 rounded bg-surface hover:bg-surface-container-highest text-primary font-label-md text-label-md transition-all shadow-xs" type="reset">
+                Cancelar
+              </button>
+<button class="px-space-xl py-2.5 rounded bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-all shadow-sm flex items-center gap-space-xs" type="submit">
+<span class="material-symbols-outlined text-[18px]">done</span>
+                Agendar vistoria
+              </button>
+</div>
+</form>
+</div>
+<!-- Informative Operational Card below Form -->
+<div class="p-space-md mt-space-md bg-secondary-container rounded-xl flex items-start gap-space-sm text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5">info</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-semibold">Envio Automático de Termo</span>
+<p class="font-body-sm text-body-sm mt-0.5">
+              Ao confirmar o agendamento, um link com checklist fotográfico e confirmação de presença será enviado via WhatsApp e e-mail para o inquilino.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div>
+
+
+
+
+
+</body></html>

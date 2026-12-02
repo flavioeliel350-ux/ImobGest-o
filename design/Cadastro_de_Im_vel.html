@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed-variant":"#00513c","inverse-on-surface":"#eff1f3","secondary-container":"#8bf3cb","surface-bright":"#f8f9fb","primary-fixed":"#d3e4fb","inverse-surface":"#2d3133","on-primary-fixed-variant":"#38485b","background":"#f8f9fb","surface-container-low":"#f2f4f6","on-error-container":"#93000a","primary-container":"#132435","outline-variant":"#c4c6cd","inverse-primary":"#b7c8df","surface-dim":"#d8dadc","surface-container-high":"#e6e8ea","on-tertiary-fixed-variant":"#2d486d","tertiary-container":"#012347","on-surface":"#191c1e","on-tertiary-container":"#718bb5","primary-fixed-dim":"#b7c8df","tertiary":"#000d21","primary":"#000e1d","surface-container-highest":"#e0e3e5","on-primary":"#ffffff","surface":"#f8f9fb","tertiary-fixed":"#d5e3ff","secondary":"#006c50","secondary-fixed":"#8ef6ce","on-secondary-fixed":"#002116","surface-variant":"#e0e3e5","on-tertiary-fixed":"#001c3b","on-error":"#ffffff","error":"#ba1a1a","on-surface-variant":"#44474c","on-primary-fixed":"#0b1d2d","surface-tint":"#4f6073","on-primary-container":"#7b8ca0","on-background":"#191c1e","on-tertiary":"#ffffff","outline":"#74777d","secondary-fixed-dim":"#72dab2","tertiary-fixed-dim":"#adc8f5","on-secondary-container":"#007054","error-container":"#ffdad6","on-secondary":"#ffffff","surface-container":"#eceef0","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","space-md":"1rem","space-lg":"1.5rem","gutter-mobile":"0.75rem","gutter":"1.5rem","margin":"2rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-primary-container text-on-primary shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="h-16 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="ImobGestao Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBDhRS-HvKNfDdxpeLbLCLb97hK7kmehDeIvrLZVnIeD_FMfsIxEV4Yb1QvYwwj-cO_Lz2jYvxMmlTwHh_JWHIgOApCQ3aV7AeCkFd1xqxQhwU2aZh5qCuzzgZJIuGRjcVztEFEyH05UsyJK0VMQm4x_AiTgw85NHzqsqA_i5xUnFKyYUjVqvbHhtaYzaU5Uq1xJ16V8tbVG-uTntJF63l_5MPTtCLjggGMQXaClpPQYg"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">ImobGestão</span><span class="font-label-sm text-label-sm text-on-primary-container tracking-wider uppercase">Locação &amp; Gestão</span></div></div></div><nav class="hidden xl:flex items-center gap-space-sm" data-active-classes="text-on-primary bg-primary rounded-lg font-label-lg"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="imoveis">Imóveis</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="faturas">Minhas Faturas</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="vistorias">Vistorias</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="#" data-path="manutencao">Manutenção</a><a class="px-space-md py-space-xs transition-all text-on-primary bg-primary rounded-lg font-label-lg" href="#" aria-current="page" data-path="cadastro-imovel">Cadastrar Imóvel</a></nav><div class="flex items-center gap-space-md"><button aria-label="Notificações e Chamados" class="relative p-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-fixed"></span></button><div class="h-5 w-[1px] bg-primary"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-sm text-label-sm text-on-primary leading-tight">Gestor Operacional</span><span class="font-body-sm text-body-sm text-on-primary-container leading-tight">gestor@imobgestao.com</span></div></div><button aria-label="Sair do Sistema" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-all font-label-sm text-label-sm" type="button"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden lg:inline">Sair</span></button></div></div></header><div><main class="w-full min-h-screen pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="p-margin flex flex-col gap-space-lg mx-auto w-full">
+<!-- Top Breadcrumb & Status Ribbon -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Gestão Patrimonial</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Novo Registro</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Cadastro de Imóvel</h1>
+</div>
+<!-- Completion Indicator Pill -->
+<div class="bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Progresso de Preenchimento</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold" id="progress-percent">60%</span>
+</div>
+<div class="w-24 bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-300" id="progress-bar-fill" style="width: 60%"></div>
+</div>
+</div>
+</div>
+<!-- Main Workspace Grid: Form (8 cols) + Live Card Preview (4 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Form Section Container -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<form class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-xl" id="property-form">
+<!-- Section 1: Informações Gerais -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">apartment</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Classificação e Valores</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-sm py-0.5 rounded">Etapa 1 de 3</span>
+</div>
+<!-- Row 1: Tipo, Finalidade, Preço -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Tipo de Imóvel -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="tipo-imovel">Tipo de imóvel <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg px-space-md py-2.5 appearance-none focus:outline-none focus:bg-surface-container transition-all cursor-pointer" id="tipo-imovel" name="tipo">
+<option disabled="" selected="" value="">Selecione o tipo</option>
+<option selected="" value="Apartamento">Apartamento</option>
+<option value="Casa Residencial">Casa Residencial</option>
+<option value="Sala Comercial">Comercial / Sala</option>
+<option value="Terreno / Lote">Terreno / Lote</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Finalidade -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="finalidade">Finalidade <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg px-space-md py-2.5 appearance-none focus:outline-none focus:bg-surface-container transition-all cursor-pointer" id="finalidade" name="finalidade">
+<option disabled="" value="">Selecione a finalidade</option>
+<option selected="" value="Aluguel">Aluguel</option>
+<option value="Venda">Venda</option>
+<option value="Venda / Aluguel">Venda / Aluguel</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant text-[20px]">swap_vert</span>
+</div>
+</div>
+<!-- Preço de Aluguel/Venda com máscara -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="preco-imovel">Preço Aluguel/Venda <span class="text-error">*</span></label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 font-label-md text-label-md text-on-surface-variant font-semibold">R$</span>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg pl-10 pr-space-md py-2.5 focus:outline-none focus:bg-surface-container transition-all font-semibold" id="preco-imovel" placeholder="0,00" type="text" value="3.850,00">
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Localização -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">pin_drop</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Localização e Endereço</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-sm py-0.5 rounded">Etapa 2 de 3</span>
+</div>
+<!-- Linha Endereço Principal e Estado -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+<div class="md:col-span-8 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="endereco">Endereço Completo <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg px-space-md py-2.5 focus:outline-none focus:bg-surface-container transition-all" id="endereco" placeholder="Ex.: Rua, Avenida, Logradouro, Número" type="text" value="Av. Brigadeiro Faria Lima, 2230">
+</div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="estado">Estado (UF) <span class="text-error">*</span></label>
+<div class="relative">
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg px-space-md py-2.5 appearance-none focus:outline-none focus:bg-surface-container transition-all cursor-pointer" id="estado" name="estado">
+<option disabled="" value="">Selecione o UF</option>
+<option selected="" value="SP">São Paulo (SP)</option>
+<option value="RJ">Rio de Janeiro (RJ)</option>
+<option value="MG">Minas Gerais (MG)</option>
+<option value="PR">Paraná (PR)</option>
+<option value="SC">Santa Catarina (SC)</option>
+<option value="RS">Rio Grande do Sul (RS)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Linha Cidade e Bairro -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="cidade">Cidade <span class="text-error">*</span></label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg px-space-md py-2.5 focus:outline-none focus:bg-surface-container transition-all" id="cidade" placeholder="Digite a cidade" type="text" value="São Paulo">
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface" for="bairro">Bairro <span class="text-error">*</span></label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg px-space-md py-2.5 focus:outline-none focus:bg-surface-container transition-all" id="bairro" placeholder="Digite o bairro" type="text" value="Itaim Bibi">
+</div>
+</div>
+</div>
+<!-- Section 3: Especificações & Estrutura -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">space_dashboard</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Cômodos e Estrutura</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-sm py-0.5 rounded">Etapa 3 de 3</span>
+</div>
+<!-- Linha 3: Quartos, Banheiros, Cozinha, Garagem -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md">
+<!-- Stepper Quartos -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Quartos</span>
+<div class="flex items-center justify-between mt-space-xs">
+<button class="w-8 h-8 rounded bg-surface-container-highest hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" onclick="decrementVal('quartos-val')" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="quartos-val">2</span>
+<button class="w-8 h-8 rounded bg-surface-container-highest hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" onclick="incrementVal('quartos-val')" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Stepper Banheiros -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Banheiros</span>
+<div class="flex items-center justify-between mt-space-xs">
+<button class="w-8 h-8 rounded bg-surface-container-highest hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" onclick="decrementVal('banheiros-val')" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="banheiros-val">2</span>
+<button class="w-8 h-8 rounded bg-surface-container-highest hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" onclick="incrementVal('banheiros-val')" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Toggle Cozinha Equipado / Planejada -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Cozinha</span>
+<div class="flex items-center justify-between mt-space-xs">
+<span class="font-label-lg text-label-lg font-bold text-secondary" id="cozinha-status-label">Sim</span>
+<button class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-secondary transition-colors duration-200 ease-in-out focus:outline-none" id="cozinha-toggle-btn" onclick="toggleCozinha()" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-secondary shadow-md ring-0 transition duration-200 ease-in-out translate-x-5 mt-0.5 ml-0.5" id="cozinha-toggle-thumb"></span>
+</button>
+</div>
+</div>
+<!-- Stepper Vagas Garagem -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Garagem (vagas)</span>
+<div class="flex items-center justify-between mt-space-xs">
+<button class="w-8 h-8 rounded bg-surface-container-highest hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" onclick="decrementVal('garagem-val')" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="garagem-val">1</span>
+<button class="w-8 h-8 rounded bg-surface-container-highest hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" onclick="incrementVal('garagem-val')" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Descrição Detalhada -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="descricao">Descrição detalhada</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="char-counter">148 / 500 caracteres</span>
+</div>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg p-space-md focus:outline-none focus:bg-surface-container transition-all resize-none" id="descricao" maxlength="500" oninput="updateCharCounter(this)" placeholder="Descreva as características do imóvel, acabamentos, sol da manhã, armários embutidos e proximidade ao transporte público..." rows="4">Apartamento reformado com excelente incidência de luz natural, acabamento moderno em porcelanato, sacada envidraçada integrada e armários planejados.</textarea>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dica: Anúncios com descrições detalhadas de condomínio e infraestrutura convertem até 40% mais rápido.</p>
+</div>
+<!-- Section 5: Fotos do Imóvel & Upload Dropzone -->
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-lg text-label-lg text-on-surface">Fotos do Imóvel</label>
+<div class="border-2 border-dashed border-outline-variant hover:border-secondary bg-surface-container-low hover:bg-surface-container rounded-xl p-space-xl flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200" id="dropzone">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-sm">
+<span class="material-symbols-outlined text-[26px]">cloud_upload</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary mb-space-xs">Clique para adicionar fotos</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ou arraste os arquivos de imagem até aqui</p>
+<div class="mt-space-md flex items-center gap-space-md text-on-surface-variant font-label-sm text-label-sm">
+<span>PNG, JPG ou WEBP</span>
+<span>•</span>
+<span>Até 15MB por arquivo</span>
+<span>•</span>
+<span>Máx. 20 fotos</span>
+</div>
+</div>
+<!-- Uploaded Preview Thumbs -->
+<div class="grid grid-cols-3 sm:grid-cols-6 gap-space-sm pt-space-xs">
+<div class="relative group rounded-lg overflow-hidden h-20 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A modern sunlit living room with hardwood floors, clean white walls, minimalist sofa, and large balcony window in a luxury Brazilian apartment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP9uf2Aog4__ugQC4mh3TqiprKGTHlGsHZRYWFt0L0r2NbYtci6E0eJoAYHb6MwktsIvoU5bZLV2fjrrFwkAySOPkaIQoaeGTrh-VDGXGErRIjBhlR69oyxgrV42ExoqzUV7VitUkQd6G15-uw3IfQNCHADJfHvcC5bxCuqq8isww_9eVGfkwEy6ngnV-BWZdTvj7TPd02qADj_JnR0KS_WkifziKVwxBRdZxPqUJx">
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px] cursor-pointer">delete</span>
+</div>
+<span class="absolute bottom-1 left-1 bg-primary-container/80 text-on-primary font-label-sm text-[9px] px-1 rounded">Capa</span>
+</div>
+<div class="relative group rounded-lg overflow-hidden h-20 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A bright master bedroom with king sized bed, contemporary neutral textiles, recessed ceiling lighting, and large built-in closet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDngqPDN09QevKb2Q_lvsnL8Xa4UfHNJh7XCk3uk9ZQA3znV0un6tZIilvfhI3LSRIjP4zYPyL7MzOLuGMhQ88Zm986nmZZXUVV-YBaMyRDwMnpG3OWjUObxBCNFr8YOr6yqCw9_-5LhZzqAhQP0Xormi-VdMSxOL8bH2XWo38X2k5eDuEuSdtHGQj4bPXQpBUUwl2DOu0CZMyda6tYjsnordOO-HGScRMetKE2kCxM">
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px] cursor-pointer">delete</span>
+</div>
+</div>
+<div class="relative group rounded-lg overflow-hidden h-20 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern renovated kitchen with sleek graphite quartz countertops, clean white cabinetry, built-in cooktop, and stylish brass fixtures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZiSXleLJbEftsd8sJKnE2-0MTbLdRThZQcUtUOKRaUxVNNl6fwbLxQcMsiKa0_SxT7klQJazaIDcveNcAVcg8ayHoLaxbFM0gr76Fgng_RCmOXfFAQNQ24epm0dQ9GFlzB0lxgnnrkhEricCJl064qCu666UA2Y-NKDmISR_-izwodNooe8hquhfMOT-ub0ZZAYirRfS_tjAGqL9EtmDX6oolB-Y81JS3RBejZx-">
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px] cursor-pointer">delete</span>
+</div>
+</div>
+<div class="rounded-lg bg-surface-container-high border-2 border-dashed border-outline-variant flex flex-col items-center justify-center h-20 text-on-surface-variant hover:text-secondary hover:border-secondary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[22px]">add</span>
+<span class="font-label-sm text-[10px]">Mais fotos</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action Buttons Toolbar -->
+<div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-space-md pt-space-lg">
+<button class="w-full sm:w-auto px-space-xl py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg transition-colors text-center" type="button">
+              Cancelar
+            </button>
+<button class="w-full sm:w-auto px-space-xl py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:shadow transition-all flex items-center justify-center gap-space-sm" id="submit-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+              Cadastrar imóvel
+            </button>
+</div>
+</form>
+</div>
+<!-- Right Column: Interactive Live Preview & Location Context (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg sticky top-20">
+<!-- Live Preview Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-md bg-primary-container text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">visibility</span>
+<span class="font-label-lg text-label-lg tracking-tight">Prévia do Anúncio</span>
+</div>
+<span class="bg-secondary px-2 py-0.5 rounded text-[11px] font-label-sm font-semibold tracking-wider uppercase text-on-secondary">Rascunho Ativo</span>
+</div>
+<!-- Preview Hero Image with Badges -->
+<div class="relative h-48 w-full bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Exterior view of contemporary urban condominium building with expansive glass windows and lush landscaped entrance in Sao Paulo Brazil" id="preview-cover-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4N1trp-FzGwCwZgK3mwCRQKQdlj4rJ-vtwy07QAXUlNv3O_xzciHz6nZemhUNMzMyaWkXEuAYvuz-v7ZUCGtD0eU0eCGyCHqOJfQXbISkmVD6aOSqUBXqmEyd6KZs2mZSu3Gd7Q80knO72f8F14rclrcCU9Y1bXYNFOCr35vWTQTXt0BXMGCQC6yuAwYx7ePG4wnIMLOeD4SjpqDYmXR9KOUOt0sXAcjOn9c5TO18">
+<div class="absolute top-3 left-3 flex gap-space-xs">
+<span class="bg-primary/80 backdrop-blur-sm text-on-primary font-label-sm text-[11px] px-2 py-0.5 rounded" id="preview-tag-tipo">Apartamento</span>
+<span class="bg-secondary/90 backdrop-blur-sm text-on-secondary font-label-sm text-[11px] px-2 py-0.5 rounded font-semibold" id="preview-tag-finalidade">Aluguel</span>
+</div>
+<div class="absolute bottom-3 right-3 bg-inverse-surface/80 backdrop-blur text-inverse-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded-lg">
+              3 Fotos anexadas
+            </div>
+</div>
+<!-- Preview Content Details -->
+<div class="p-space-lg flex flex-col gap-space-md">
+<div>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="preview-bairro-uf">Itaim Bibi, São Paulo - SP</span>
+<h3 class="font-headline-sm text-headline-sm text-primary font-bold mt-0.5 truncate" id="preview-endereco">Av. Brigadeiro Faria Lima, 2230</h3>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-secondary font-bold" id="preview-preco">R$ 3.850,00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="preview-periodo">/mês</span>
+</div>
+<!-- Preview Metric Chips -->
+<div class="grid grid-cols-4 gap-space-xs py-space-xs bg-surface-container-low rounded-lg p-space-sm text-center">
+<div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase block">Quartos</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="preview-quartos">2</span>
+</div>
+<div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase block">Banh.</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="preview-banheiros">2</span>
+</div>
+<div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase block">Cozinha</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold" id="preview-cozinha">Sim</span>
+</div>
+<div>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase block">Vagas</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold" id="preview-vagas">1</span>
+</div>
+</div>
+<!-- Static Map Location View -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Localização no mapa:</span>
+<div class="w-full h-32 bg-surface-container rounded-lg relative overflow-hidden flex items-end p-space-xs" data-location="Av. Brigadeiro Faria Lima, 2230, São Paulo, Brasil">
+<div class="bg-surface-container-lowest/90 backdrop-blur px-space-sm py-1 rounded text-[11px] font-label-sm text-on-surface flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-secondary">location_on</span>
+                  Faria Lima • Itaim Bibi
+                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Tips Card -->
+<div class="bg-surface-container p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">verified_user</span>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-primary font-semibold">Garantia ImobGestão</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Após a finalização do cadastro, este imóvel passará por auditoria automática de documentação e vistoria digital.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function incrementVal(elementId) {
+    const el = document.getElementById(elementId);
+    let val = parseInt(el.innerText, 10) || 0;
+    val += 1;
+    el.innerText = val;
+    syncPreview(elementId, val);
+  }
+
+  function decrementVal(elementId) {
+    const el = document.getElementById(elementId);
+    let val = parseInt(el.innerText, 10) || 0;
+    if (val > 0) {
+      val -= 1;
+      el.innerText = val;
+      syncPreview(elementId, val);
+    }
+  }
+
+  let cozinhaEquipada = true;
+  function toggleCozinha() {
+    cozinhaEquipada = !cozinhaEquipada;
+    const label = document.getElementById('cozinha-status-label');
+    const thumb = document.getElementById('cozinha-toggle-thumb');
+    const btn = document.getElementById('cozinha-toggle-btn');
+    const previewCozinha = document.getElementById('preview-cozinha');
+
+    if (cozinhaEquipada) {
+      label.innerText = 'Sim';
+      label.className = 'font-label-lg text-label-lg font-bold text-secondary';
+      thumb.className = 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-secondary shadow-md ring-0 transition duration-200 ease-in-out translate-x-5 mt-0.5 ml-0.5';
+      btn.className = 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-secondary transition-colors duration-200 ease-in-out focus:outline-none';
+      if (previewCozinha) {
+        previewCozinha.innerText = 'Sim';
+        previewCozinha.className = 'font-headline-sm text-headline-sm text-secondary font-bold';
+      }
+    } else {
+      label.innerText = 'Não';
+      label.className = 'font-label-lg text-label-lg font-bold text-on-surface-variant';
+      thumb.className = 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface-container shadow-md ring-0 transition duration-200 ease-in-out translate-x-0 mt-0.5 ml-0.5';
+      btn.className = 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-outline-variant transition-colors duration-200 ease-in-out focus:outline-none';
+      if (previewCozinha) {
+        previewCozinha.innerText = 'Não';
+        previewCozinha.className = 'font-headline-sm text-headline-sm text-on-surface-variant font-bold';
+      }
+    }
+  }
+
+  function syncPreview(elementId, val) {
+    if (elementId === 'quartos-val') {
+      const p = document.getElementById('preview-quartos');
+      if (p) p.innerText = val;
+    } else if (elementId === 'banheiros-val') {
+      const p = document.getElementById('preview-banheiros');
+      if (p) p.innerText = val;
+    } else if (elementId === 'garagem-val') {
+      const p = document.getElementById('preview-vagas');
+      if (p) p.innerText = val;
+    }
+  }
+
+  function updateCharCounter(textarea) {
+    const counter = document.getElementById('char-counter');
+    if (counter) {
+      counter.innerText = textarea.value.length + ' / 500 caracteres';
+    }
+  }
+
+  // Live input sync to preview card
+  document.addEventListener('DOMContentLoaded', () => {
+    const tipoSelect = document.getElementById('tipo-imovel');
+    const finalidadeSelect = document.getElementById('finalidade');
+    const precoInput = document.getElementById('preco-imovel');
+    const enderecoInput = document.getElementById('endereco');
+    const cidadeInput = document.getElementById('cidade');
+    const bairroInput = document.getElementById('bairro');
+    const estadoSelect = document.getElementById('estado');
+
+    if (tipoSelect) {
+      tipoSelect.addEventListener('change', (e) => {
+        const pTag = document.getElementById('preview-tag-tipo');
+        if (pTag) pTag.innerText = e.target.value;
+      });
+    }
+
+    if (finalidadeSelect) {
+      finalidadeSelect.addEventListener('change', (e) => {
+        const pTag = document.getElementById('preview-tag-finalidade');
+        const pPeriodo = document.getElementById('preview-periodo');
+        if (pTag) pTag.innerText = e.target.value;
+        if (pPeriodo) {
+          pPeriodo.innerText = e.target.value === 'Venda' ? ' (à vista)' : '/mês';
+        }
+      });
+    }
+
+    if (precoInput) {
+      precoInput.addEventListener('input', (e) => {
+        const pPreco = document.getElementById('preview-preco');
+        if (pPreco) pPreco.innerText = 'R$ ' + (e.target.value || '0,00');
+      });
+    }
+
+    if (enderecoInput) {
+      enderecoInput.addEventListener('input', (e) => {
+        const pEnd = document.getElementById('preview-endereco');
+        if (pEnd) pEnd.innerText = e.target.value || 'Endereço não informado';
+      });
+    }
+
+    function updateBairroUf() {
+      const pBairroUf = document.getElementById('preview-bairro-uf');
+      const b = (bairroInput && bairroInput.value) ? bairroInput.value : '';
+      const c = (cidadeInput && cidadeInput.value) ? cidadeInput.value : '';
+      const uf = (estadoSelect && estadoSelect.value) ? estadoSelect.value : '';
+      if (pBairroUf) {
+        pBairroUf.innerText = `${b}${b && c ? ', ' : ''}${c} - ${uf}`;
+      }
+    }
+
+    if (bairroInput) bairroInput.addEventListener('input', updateBairroUf);
+    if (cidadeInput) cidadeInput.addEventListener('input', updateBairroUf);
+    if (estadoSelect) estadoSelect.addEventListener('change', updateBairroUf);
+
+    const submitBtn = document.getElementById('submit-btn');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        const fill = document.getElementById('progress-bar-fill');
+        const text = document.getElementById('progress-percent');
+        if (fill && text) {
+          fill.style.width = '100%';
+          text.innerText = '100%';
+        }
+        submitBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span> Cadastrado com Sucesso!';
+        submitBtn.classList.remove('bg-primary-container');
+        submitBtn.classList.add('bg-secondary');
+      });
+    }
+  });
+</script></main></div>
+
+
+
+</body></html>

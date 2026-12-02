@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed-variant":"#00513c","inverse-on-surface":"#eff1f3","secondary-container":"#8bf3cb","surface-bright":"#f8f9fb","primary-fixed":"#d3e4fb","inverse-surface":"#2d3133","on-error-container":"#93000a","primary-container":"#132435","outline-variant":"#c4c6cd","inverse-primary":"#b7c8df","surface-dim":"#d8dadc","surface-container-high":"#e6e8ea","on-tertiary-fixed-variant":"#2d486d","tertiary-container":"#012347","on-surface":"#191c1e","on-tertiary-container":"#718bb5","primary-fixed-dim":"#b7c8df","tertiary":"#000d21","primary":"#000e1d","surface-container-highest":"#e0e3e5","on-primary":"#ffffff","surface":"#f8f9fb","tertiary-fixed":"#d5e3ff","secondary":"#006c50","secondary-fixed":"#8ef6ce","on-secondary-fixed":"#002116","surface-variant":"#e0e3e5","on-tertiary-fixed":"#001c3b","on-error":"#ffffff","error":"#ba1a1a","on-surface-variant":"#44474c","on-primary-fixed":"#0b1d2d","surface-tint":"#4f6073","on-primary-container":"#7b8ca0","on-background":"#191c1e","on-tertiary":"#ffffff","outline":"#74777d","secondary-fixed-dim":"#72dab2","tertiary-fixed-dim":"#adc8f5","on-secondary-container":"#007054","error-container":"#ffdad6","on-secondary":"#ffffff","surface-container":"#eceef0","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","space-md":"1rem","space-lg":"1.5rem","gutter-mobile":"0.75rem","gutter":"1.5rem","margin":"2rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-primary-container text-on-primary shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="h-16 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="ImobGestão Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBDhRS-HvKNfDdxpeLbLCLb97hK7kmehDeIvrLZVnIeD_FMfsIxEV4Yb1QvYwwj-cO_Lz2jYvxMmlTwHh_JWHIgOApCQ3aV7AeCkFd1xqxQhwU2aZh5qCuzzgZJIuGRjcVztEFEyH05UsyJK0VMQm4x_AiTgw85NHzqsqA_i5xUnFKyYUjVqvbHhtaYzaU5Uq1xJ16V8tbVG-uTntJF63l_5MPTtCLjggGMQXaClpPQYg"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">ImobGestão</span><span class="font-label-sm text-label-sm text-on-primary-container tracking-wider uppercase">Locação &amp; Gestão</span></div></div></div><nav class="hidden xl:flex items-center gap-space-sm" data-active-classes="text-on-primary bg-primary rounded-lg font-label-lg"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="imoveis" href="#">Imóveis</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="gestao-financeira-e-repasses" href="#">Financeiro / Faturas</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="gestao-unificada-de-vistoria-e-emissao-de-laudo" href="#">Vistorias</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="manutencao" href="#">Manutenção</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="cadastro-imovel" href="#">Cadastrar Imóvel</a></nav><div class="flex items-center gap-space-md"><button aria-label="Notificações e Chamados" class="relative p-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-fixed"></span></button><div class="h-5 w-[1px] bg-primary"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-sm text-label-sm text-on-primary leading-tight">Gestor Operacional</span><span class="font-body-sm text-body-sm text-on-primary-container leading-tight">gestor@imobgestao.com</span></div></div><button aria-label="Sair do Sistema" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-all font-label-sm text-label-sm" type="button"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden lg:inline">Sair</span></button></div></div></header><div><main class="w-full min-h-screen pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Top Command Context Bar -->
+<section class="w-full bg-primary-container text-on-primary px-gutter py-space-lg shadow-sm">
+<div class="max-w-[1600px] mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-space-xs px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+<span class="material-symbols-outlined text-[14px]">account_balance_wallet</span> Módulo Contábil &amp; Repasses
+          </span>
+<span class="text-on-primary-container font-label-sm text-label-sm">• Lei do Inquilinato (Lei nº 8.245/91)</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-primary tracking-tight font-bold">Gestão Financeira e Repasses Operacionais</h1>
+<p class="font-body-md text-body-md text-on-primary-container max-w-4xl">
+          Controle de recebíveis, baixa de faturas de locação, liquidação de repasses a proprietários e conciliação bancária unificada.
+        </p>
+</div>
+<!-- Quick Action Controls & Global Filter -->
+<div class="flex flex-wrap items-center gap-space-sm w-full xl:w-auto">
+<div class="flex items-center bg-primary rounded-lg p-1">
+<button class="px-3 py-1.5 rounded font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold transition-all" id="periodBtn-month" onclick="setPeriod('month')">Este Mês (Out/2024)</button>
+<button class="px-3 py-1.5 rounded font-label-md text-label-md text-on-primary-container hover:text-on-primary transition-all" id="periodBtn-last" onclick="setPeriod('last')">Set/2024</button>
+<button class="px-3 py-1.5 rounded font-label-md text-label-md text-on-primary-container hover:text-on-primary transition-all" id="periodBtn-quarter" onclick="setPeriod('quarter')">3º Trimestre</button>
+<button class="px-3 py-1.5 rounded font-label-md text-label-md text-on-primary-container hover:text-on-primary transition-all flex items-center gap-1" id="periodBtn-custom" onclick="setPeriod('custom')">
+<span class="material-symbols-outlined text-[16px]">calendar_month</span> Personalizado
+          </button>
+</div>
+<button class="flex items-center gap-space-xs px-3.5 py-2 rounded-lg bg-primary hover:bg-tertiary-container text-on-primary font-label-md text-label-md transition-colors shadow-sm" onclick="triggerToast('Relatório contábil gerado com sucesso.')">
+<span class="material-symbols-outlined text-[18px]">download</span> Exportar Relatório
+        </button>
+<button class="flex items-center gap-space-xs px-4 py-2 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md font-semibold transition-all shadow-md" onclick="openModal('modal-manual-entry')">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Nova Entrada Manual
+        </button>
+</div>
+</div>
+</section>
+<!-- Main Operational Canvas -->
+<div class="w-full max-w-[1600px] mx-auto px-gutter py-space-xl flex flex-col gap-space-xl">
+<!-- Financial Metric Bento Grid (7 KPIs) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Total Faturado</span>
+<span class="material-symbols-outlined text-[20px] text-primary-container">receipt_long</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary font-bold">R$ 148.500,00</div>
+<div class="flex items-center gap-1 mt-space-xs text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +8.4% vs mês ant.
+        </div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Faturas Pagas</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">check_circle</span>
+</div>
+<div class="font-headline-md text-headline-md text-secondary font-bold">R$ 112.450,00</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+<strong class="text-on-surface font-semibold">24</strong> faturas liquidadas
+        </div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Pendentes (A Vencer)</span>
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-fixed-variant">schedule</span>
+</div>
+<div class="font-headline-md text-headline-md text-tertiary-container font-bold">R$ 26.050,00</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+<strong class="text-on-surface font-semibold">6</strong> boletos no prazo
+        </div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Inadimplência</span>
+<span class="material-symbols-outlined text-[20px] text-error">warning</span>
+</div>
+<div class="font-headline-md text-headline-md text-error font-bold">R$ 10.000,00</div>
+<div class="text-error font-label-sm text-label-sm mt-space-xs font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span> 2 faturas em cobrança
+        </div>
+</div>
+<!-- KPI 5 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Repasses Pendentes</span>
+<span class="material-symbols-outlined text-[20px] text-on-secondary-container">hourglass_top</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-secondary-container font-bold">R$ 38.620,00</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+<strong class="text-on-surface font-semibold">4</strong> repasses para liberar
+        </div>
+</div>
+<!-- KPI 6 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Repasses Efetuados</span>
+<span class="material-symbols-outlined text-[20px] text-primary">payments</span>
+</div>
+<div class="font-headline-md text-headline-md text-primary font-bold">R$ 98.200,00</div>
+<div class="text-on-surface-variant font-label-sm text-label-sm mt-space-xs">
+          18 liquidados (Taxa 10%)
+        </div>
+</div>
+<!-- KPI 7 -->
+<div class="bg-primary-container text-on-primary p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-primary-container mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Receita Adm Líquida</span>
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed">pie_chart</span>
+</div>
+<div class="font-headline-md text-headline-md text-secondary-fixed font-bold">R$ 14.250,00</div>
+<div class="text-on-primary-container font-label-sm text-label-sm mt-space-xs">
+          Média 9.6% retenção
+        </div>
+</div>
+</section>
+<!-- Operational Banner / Contract Quick Sync Insight -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Vínculo Contratual Ativo • Casa Moderna com Ambientes Integrados #REF-8842</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm">Laudo #LAU-2024-8842 Homologado</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Inquilino Mariana Vasconcelos com fatura corrente em aberto. Provisionamento de 10% de taxa de comissão e repasse condicionado à baixa de recebimento.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-tertiary-container text-on-primary font-label-md text-label-md transition-all shadow-sm" onclick="openPaymentModal('FAT-2024-1082', 'Mariana Vasconcelos', 'Casa Moderna Integrada #REF-8842', '10.000,00', '15/10/2024')">
+          Baixar Fatura #FAT-2024-1082
+        </button>
+</div>
+</div>
+<!-- Main Navigation Tabs -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm border-b-0">
+<button class="flex items-center gap-space-xs px-space-lg py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg transition-all shadow-sm" id="tab-btn-invoices" onclick="switchTab('invoices')">
+<span class="material-symbols-outlined text-[20px]">receipt</span>
+<span>Faturas e Recebimentos</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest text-primary font-label-sm text-label-sm font-bold">32</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-lg py-3 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-all shadow-sm" id="tab-btn-payouts" onclick="switchTab('payouts')">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span>Repasses aos Proprietários</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">4 pendentes</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-lg py-3 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg transition-all shadow-sm" id="tab-btn-audit" onclick="switchTab('audit')">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span>Histórico &amp; Trilha de Auditoria</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-bold">148 registros</span>
+</button>
+</div>
+<!-- TAB 1: GERENCIAMENTO DE FATURAS -->
+<div class="flex flex-col gap-space-md" id="tab-content-invoices">
+<!-- Filter Toolbar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col xl:flex-row items-center justify-between gap-space-md">
+<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full xl:w-2/3">
+<div class="relative w-full sm:w-80">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[20px]">search</span>
+<input class="w-full pl-10 pr-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary" id="invoiceSearch" onkeyup="filterInvoices()" placeholder="Buscar por código, inquilino ou imóvel..." type="text"/>
+</div>
+<!-- Status Pills -->
+<div class="flex items-center gap-1 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-primary text-on-primary font-semibold" id="filter-all" onclick="setInvoiceStatusFilter('ALL')">Todas (32)</button>
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold" id="filter-pending" onclick="setInvoiceStatusFilter('PENDING')">Pendentes (6)</button>
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold" id="filter-paid" onclick="setInvoiceStatusFilter('PAID')">Pagas (24)</button>
+<button class="px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold" id="filter-overdue" onclick="setInvoiceStatusFilter('OVERDUE')">Atrasadas (2)</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full xl:w-auto justify-end">
+<select class="px-3 py-2 bg-surface-container-low text-on-surface rounded-lg font-label-sm text-label-sm focus:outline-none focus:ring-2 focus:ring-secondary">
+<option>Ordenar por: Vencimento Mais Próximo</option>
+<option>Maior Valor</option>
+<option>Menor Valor</option>
+<option>Nome do Inquilino</option>
+</select>
+<button class="p-2 text-on-surface-variant hover:text-on-surface bg-surface-container-low rounded-lg" onclick="triggerToast('Filtros redefinidos')" title="Limpar Filtros">
+<span class="material-symbols-outlined text-[20px]">filter_alt_off</span>
+</button>
+</div>
+</div>
+<!-- Invoices Full Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left" id="invoiceTable">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-3.5 px-space-md">Código</th>
+<th class="py-3.5 px-space-md">Inquilino (Locatário)</th>
+<th class="py-3.5 px-space-md">Imóvel Vinculado</th>
+<th class="py-3.5 px-space-md text-right">Valor Total</th>
+<th class="py-3.5 px-space-md">Vencimento</th>
+<th class="py-3.5 px-space-md text-center">Status</th>
+<th class="py-3.5 px-space-md text-right">Ações Operacionais</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Row 1 (Mariana - Pendente) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors invoice-row" data-search="mariana vasconcelos 1082 casa moderna 8842" data-status="PENDING">
+<td class="py-4 px-space-md font-semibold text-primary">#FAT-2024-1082</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Mariana Vasconcelos</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-mono">CPF: ***.418.902-**</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Casa Moderna com Ambientes Integrados</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cód. Imóvel #REF-8842 • Alphaville</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold text-primary">R$ 10.000,00</td>
+<td class="py-4 px-space-md">
+<span class="font-semibold text-on-surface">15/10/2024</span>
+<div class="font-body-sm text-body-sm text-secondary font-medium">Vence hoje</div>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px] text-outline">schedule</span> Pendente
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-sm text-label-sm font-semibold transition-all shadow-sm flex items-center gap-1" onclick="openPaymentModal('FAT-2024-1082', 'Mariana Vasconcelos', 'Casa Moderna Integrada #REF-8842', '10.000,00', '15/10/2024')">
+<span class="material-symbols-outlined text-[16px]">price_check</span> Registrar Baixa
+                      </button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="triggerToast('Segunda via reenviada para mariana.v@email.com')" title="Enviar 2ª Via">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Rodrigo Siqueira - Pago) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors invoice-row" data-search="rodrigo siqueira 1083 apto 402 bellas artes" data-status="PAID">
+<td class="py-4 px-space-md font-semibold text-primary">#FAT-2024-1083</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Rodrigo Siqueira</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-mono">CPF: ***.190.443-**</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Apartamento 402 Ed. Bellas Artes</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cód. Imóvel #REF-3211 • Jardins</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold text-primary">R$ 3.850,00</td>
+<td class="py-4 px-space-md">
+<span class="text-on-surface-variant">10/10/2024</span>
+<div class="font-body-sm text-body-sm text-secondary font-medium">Pago em 08/10</div>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Pago
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all flex items-center gap-1" onclick="triggerToast('Recibo de quitação emitido (PDF)')">
+<span class="material-symbols-outlined text-[16px]">receipt</span> Recibo
+                      </button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="triggerToast('Visualizando detalhes da fatura #FAT-2024-1083')" title="Ver Detalhes">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (Carla Mendes - Atrasado) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors invoice-row" data-search="carla mendes 1080 cobertura duplex marina 6621" data-status="OVERDUE">
+<td class="py-4 px-space-md font-semibold text-primary">#FAT-2024-1080</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Carla Mendes</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-mono">CPF: ***.832.109-**</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Cobertura Duplex Marina View</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cód. Imóvel #REF-6621 • Barra da Tijuca</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold text-error">R$ 7.200,00</td>
+<td class="py-4 px-space-md">
+<span class="font-semibold text-error">05/10/2024</span>
+<div class="font-body-sm text-body-sm text-error font-medium">10 dias de atraso</div>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">error</span> Atrasado
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-error hover:bg-on-error-container text-on-error font-label-sm text-label-sm font-semibold transition-all shadow-sm flex items-center gap-1" onclick="openPaymentModal('FAT-2024-1080', 'Carla Mendes', 'Cobertura Duplex Marina View #REF-6621', '7.200,00', '05/10/2024', '144,00')">
+<span class="material-symbols-outlined text-[16px]">price_check</span> Cobrar &amp; Baixar
+                      </button>
+<button class="p-1.5 rounded-lg text-error hover:bg-error-container transition-colors" onclick="triggerToast('Cobrança WhatsApp enviada com juros atualizados')" title="Disparar Cobrança Instantânea">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 (Lucas Nogueira - Pago) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors invoice-row" data-search="lucas nogueira 1081 studio vila madalena 4490" data-status="PAID">
+<td class="py-4 px-space-md font-semibold text-primary">#FAT-2024-1081</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Lucas Nogueira</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-mono">CPF: ***.712.551-**</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Studio Moderno Vila Madalena</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cód. Imóvel #REF-4490 • Pinheiros</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold text-primary">R$ 2.800,00</td>
+<td class="py-4 px-space-md">
+<span class="text-on-surface-variant">08/10/2024</span>
+<div class="font-body-sm text-body-sm text-secondary font-medium">Pago via Pix em 08/10</div>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Pago
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all flex items-center gap-1" onclick="triggerToast('Recibo gerado')">
+<span class="material-symbols-outlined text-[16px]">receipt</span> Recibo
+                      </button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="triggerToast('Detalhes abertos')">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 (Beatriz Campos - Pendente) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors invoice-row" data-search="beatriz campos 1084 townhouse morumbi 5510" data-status="PENDING">
+<td class="py-4 px-space-md font-semibold text-primary">#FAT-2024-1084</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Beatriz Campos</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-mono">CPF: ***.901.233-**</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Townhouse Panamby</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cód. Imóvel #REF-5510 • Morumbi</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold text-primary">R$ 5.400,00</td>
+<td class="py-4 px-space-md">
+<span class="font-semibold text-on-surface">20/10/2024</span>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Em 5 dias</div>
+</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px] text-outline">schedule</span> Pendente
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-sm text-label-sm font-semibold transition-all shadow-sm flex items-center gap-1" onclick="openPaymentModal('FAT-2024-1084', 'Beatriz Campos', 'Townhouse Panamby #REF-5510', '5.400,00', '20/10/2024')">
+<span class="material-symbols-outlined text-[16px]">price_check</span> Registrar Baixa
+                      </button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="triggerToast('Lembrete enviado por e-mail')">
+<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Pagination & Summary -->
+<div class="px-space-md py-3 bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-surface-variant">
+<span>Exibindo <strong>5</strong> de <strong>32</strong> faturas registradas no exercício atual</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container font-semibold transition-colors disabled:opacity-50" disabled="">Anterior</button>
+<button class="px-2.5 py-1 rounded bg-primary text-on-primary font-semibold">1</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container font-semibold transition-colors">2</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container font-semibold transition-colors">3</button>
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container font-semibold transition-colors">Próxima</button>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 2: REPASSES AOS PROPRIETÁRIOS -->
+<div class="hidden flex flex-col gap-space-md" id="tab-content-payouts">
+<!-- Payout Overview Alert -->
+<div class="bg-secondary-container text-on-secondary-container p-space-md rounded-xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[28px] text-secondary">payments</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold">4 Repasses Prontos para Liquidação</div>
+<p class="font-body-md text-body-md">Os aluguéis correspondentes já foram integralmente compensados na conta da imobiliária. Total líquido previsto: <strong>R$ 38.620,00</strong></p>
+</div>
+</div>
+<button class="px-4 py-2 rounded-lg bg-secondary text-on-secondary hover:bg-on-secondary-container font-label-md text-label-md font-semibold transition-all shadow-md flex items-center gap-2" onclick="triggerToast('Processando lote de 4 repasses bancários via Pix em lote...')">
+<span class="material-symbols-outlined text-[18px]">done_all</span> Liquidar Todos em Lote
+          </button>
+</div>
+<!-- Payout Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-3.5 px-space-md">Cód. Repasse</th>
+<th class="py-3.5 px-space-md">Proprietário Favorecido</th>
+<th class="py-3.5 px-space-md">Imóvel &amp; Fatura Origem</th>
+<th class="py-3.5 px-space-md text-right">Aluguel Bruto</th>
+<th class="py-3.5 px-space-md text-right">Taxa Adm / Retenções</th>
+<th class="py-3.5 px-space-md text-right">Repasse Líquido</th>
+<th class="py-3.5 px-space-md text-center">Status</th>
+<th class="py-3.5 px-space-md text-right">Ação</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Payout 1 (Dr Roberto Cardoso - Vinculado a Mariana REF-8842) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-space-md font-semibold text-primary">#REP-2024-401</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Dr. Roberto Cardoso</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Banco Itaú (341) • Ag 1402 • Pix CPF</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Casa Moderna Integrada #REF-8842</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Origem: #FAT-2024-1082 (Mariana V.)</div>
+</td>
+<td class="py-4 px-space-md text-right font-medium">R$ 10.000,00</td>
+<td class="py-4 px-space-md text-right text-error font-medium">- R$ 1.000,00 (10%)</td>
+<td class="py-4 px-space-md text-right font-bold text-secondary text-base">R$ 9.000,00</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px] text-outline">hourglass_top</span> Aguardando Baixa Locatário
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="px-3 py-1.5 rounded-lg bg-primary hover:bg-tertiary-container text-on-primary font-label-sm text-label-sm font-semibold transition-all shadow-sm" onclick="openPayoutModal('REP-2024-401', 'Dr. Roberto Cardoso', 'Casa Moderna Integrada #REF-8842', '10.000,00', '1.000,00', '9.000,00', 'Banco Itaú - Chave Pix CPF: 219.882.110-34')">
+                      Executar Repasse
+                    </button>
+</td>
+</tr>
+<!-- Payout 2 (Heloisa Fontes - Pronto) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-space-md font-semibold text-primary">#REP-2024-402</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Heloisa Fontes</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Banco Santander (033) • Ag 0891 • Chave Aleatória</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Apto 402 Ed. Bellas Artes #REF-3211</div>
+<div class="font-body-sm text-body-sm text-secondary font-medium">Fatura #FAT-2024-1083 Baixada</div>
+</td>
+<td class="py-4 px-space-md text-right font-medium">R$ 3.850,00</td>
+<td class="py-4 px-space-md text-right text-error font-medium">- R$ 385,00 (10%)</td>
+<td class="py-4 px-space-md text-right font-bold text-secondary text-base">R$ 3.465,00</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">price_check</span> Liberado
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="px-3 py-1.5 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-sm text-label-sm font-semibold transition-all shadow-sm" onclick="openPayoutModal('REP-2024-402', 'Heloisa Fontes', 'Apto 402 Bellas Artes', '3.850,00', '385,00', '3.465,00', 'Santander - Chave Pix: 7d12f380-492a-4122-83b1-ef1299942a')">
+                      Transferir Pix
+                    </button>
+</td>
+</tr>
+<!-- Payout 3 (Carlos Eduardo Rocha - Realizado) -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-space-md font-semibold text-primary">#REP-2024-400</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Carlos Eduardo Rocha</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Banco do Brasil (001) • Ag 3301 • TED</div>
+</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold text-on-surface">Studio Vila Madalena #REF-4490</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Fatura #FAT-2024-1081 Liquidada</div>
+</td>
+<td class="py-4 px-space-md text-right font-medium">R$ 2.800,00</td>
+<td class="py-4 px-space-md text-right text-error font-medium">- R$ 280,00 (10%)</td>
+<td class="py-4 px-space-md text-right font-bold text-on-surface text-base">R$ 2.520,00</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">check</span> Realizado 09/10
+                    </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm transition-all flex items-center gap-1 ml-auto" onclick="triggerToast('Comprovante bancário do repasse aberto')">
+<span class="material-symbols-outlined text-[16px]">file_open</span> Comprovante
+                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- TAB 3: TRILHA DE AUDITORIA & CONCILIAÇÃO -->
+<div class="hidden flex flex-col gap-space-md" id="tab-content-audit">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-primary">verified</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary">Livro Diário de Auditoria Imutável</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Todos os lançamentos, estornos e baixas manuais gravados com endereço IP e credencial do operador responsável.</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold transition-colors flex items-center gap-1.5" onclick="triggerToast('Exportando log contábil criptografado em formato OFX / XLS...')">
+<span class="material-symbols-outlined text-[18px]">table_chart</span> Exportar OFX / Conciliação
+          </button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-3.5 px-space-md">Data / Horário</th>
+<th class="py-3.5 px-space-md">Operador Financeiro</th>
+<th class="py-3.5 px-space-md">Tipo de Operação</th>
+<th class="py-3.5 px-space-md">Documento / Referência</th>
+<th class="py-3.5 px-space-md text-right">Valor Registrado</th>
+<th class="py-3.5 px-space-md text-center">Status Conciliação</th>
+<th class="py-3.5 px-space-md text-right">Anexo</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-space-md font-mono text-body-sm">14/10/2024 16:42:10</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold">Carlos Mendes</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">gestor@imobgestao.com</div>
+</td>
+<td class="py-4 px-space-md font-semibold text-secondary">Baixa de Fatura (Boleto)</td>
+<td class="py-4 px-space-md">
+<div>#FAT-2024-1083 • Bellas Artes</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Autenticação: 8192.9912.0019</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold">R$ 3.850,00</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[12px]">check</span> Conciliado Banco
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="text-primary hover:text-secondary font-label-sm text-label-sm inline-flex items-center gap-1 font-semibold" onclick="triggerToast('Download do comprovante boleto_1083.pdf')">
+<span class="material-symbols-outlined text-[16px]">attach_file</span> PDF
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-space-md font-mono text-body-sm">09/10/2024 11:15:33</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold">Carlos Mendes</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">gestor@imobgestao.com</div>
+</td>
+<td class="py-4 px-space-md font-semibold text-primary">Liquidação de Repasse (Pix)</td>
+<td class="py-4 px-space-md">
+<div>#REP-2024-400 • Favorecido: Carlos E. Rocha</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Transação Pix E2E: E1829011928372</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold text-on-surface">R$ 2.520,00</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[12px]">check</span> Conciliado Banco
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<button class="text-primary hover:text-secondary font-label-sm text-label-sm inline-flex items-center gap-1 font-semibold" onclick="triggerToast('Download do comprovante pix_rep_400.pdf')">
+<span class="material-symbols-outlined text-[16px]">attach_file</span> Comprovante
+                  </button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-4 px-space-md font-mono text-body-sm">08/10/2024 09:30:04</td>
+<td class="py-4 px-space-md">
+<div class="font-semibold">Sistema Automático ImobGestão</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Rotina de Conciliação Noturna</div>
+</td>
+<td class="py-4 px-space-md font-semibold text-primary">Retenção de Taxa Adm (10%)</td>
+<td class="py-4 px-space-md">
+<div>#RET-2024-912 • Apuração #FAT-2024-1081</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Lançamento em conta de receita imobiliária</div>
+</td>
+<td class="py-4 px-space-md text-right font-bold text-secondary">R$ 280,00</td>
+<td class="py-4 px-space-md text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
+                    Contabilizado
+                  </span>
+</td>
+<td class="py-4 px-space-md text-right">
+<span class="font-body-sm text-body-sm text-on-surface-variant italic">-</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL: REGISTRO DE BAIXA / PAGAMENTO DE FATURA -->
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center bg-primary-container/60 backdrop-blur-sm p-4" id="modal-payment">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+<!-- Modal Header -->
+<div class="bg-primary text-on-primary px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-secondary-fixed">price_check</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-primary">Registrar Baixa de Pagamento de Fatura</h2>
+<p class="font-body-sm text-body-sm text-on-primary-container" id="modal-invoice-code">Fatura #FAT-2024-1082</p>
+</div>
+</div>
+<button class="text-on-primary-container hover:text-on-primary transition-colors" onclick="closeModal('modal-payment')">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-lg flex flex-col gap-space-md overflow-y-auto max-h-[819px]">
+<!-- Invoice Summary Pill -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Inquilino &amp; Imóvel</span>
+<div class="font-semibold text-primary" id="modal-tenant-name">Mariana Vasconcelos</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" id="modal-property-name">Casa Moderna Integrada #REF-8842</div>
+</div>
+<div class="sm:text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Valor em Aberto</span>
+<div class="font-headline-sm text-headline-sm font-bold text-primary" id="modal-original-amount">R$ 10.000,00</div>
+<div class="font-body-sm text-body-sm text-secondary font-medium" id="modal-due-date">Vencimento: 15/10/2024</div>
+</div>
+</div>
+<!-- Form Fields Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Valor Efetivamente Recebido (R$)</label>
+<input class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md text-on-surface font-bold focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none" id="modal-input-amount" type="text" value="10.000,00"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Data da Compensação Bancária</label>
+<input class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none" type="date" value="2024-10-15"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Forma de Pagamento</label>
+<select class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none">
+<option selected="">Pix (Chave Instantânea / QR Code)</option>
+<option>Boleto Bancário Registrado</option>
+<option>Transferência TED / DOC</option>
+<option>Cartão de Crédito</option>
+<option>Dinheiro em Espécie (Caixa Físico)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Multa / Juros ou Desconto (R$)</label>
+<input class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none" placeholder="R$ 0,00" type="text"/>
+</div>
+</div>
+<!-- Attachment Dropzone -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Comprovante de Pagamento (Extrato / Comprovante Pix)</label>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-[32px] text-outline group-hover:text-secondary transition-colors">cloud_upload</span>
+<span class="font-label-md text-label-md text-on-surface font-medium mt-1">Arraste o arquivo PDF, JPG ou PNG aqui</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tamanho máximo: 10MB</span>
+</div>
+</div>
+<!-- Operator Remarks -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Observações do Gestor Financeiro</label>
+<textarea class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none" placeholder="Ex: Compensado via chave Pix Banco do Brasil às 14:15. Liberado para repasse ao proprietário." rows="2"></textarea>
+</div>
+<!-- Legal & Flow Warning -->
+<div class="bg-secondary-container/40 p-space-md rounded-lg flex items-start gap-space-sm text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm">
+<strong>Impacto Operacional Imediato:</strong> Ao confirmar esta baixa, a fatura é marcada como quitada, gerando o recibo do locatário e desbloqueando a ordem de repasse contábil para o proprietário com dedução da taxa de administração contratual (10%).
+          </p>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="bg-surface-container px-space-lg py-space-md flex items-center justify-between">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-medium transition-colors" onclick="closeModal('modal-payment')">
+          Cancelar
+        </button>
+<div class="flex items-center gap-space-sm">
+<button class="px-3 py-2 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" onclick="triggerToast('Rascunho salvo temporariamente.')">
+            Salvar Rascunho
+          </button>
+<button class="px-5 py-2 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md font-semibold transition-all shadow-md flex items-center gap-2" onclick="confirmPaymentAction()">
+<span class="material-symbols-outlined text-[18px]">verified</span> Confirmar Baixa do Pagamento
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- MODAL: EXECUTAR REPASSE AO PROPRIETÁRIO -->
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center bg-primary-container/60 backdrop-blur-sm p-4" id="modal-payout">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200">
+<!-- Modal Header -->
+<div class="bg-primary text-on-primary px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px] text-secondary-fixed">payments</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-primary">Executar Liquidação de Repasse</h2>
+<p class="font-body-sm text-body-sm text-on-primary-container" id="payout-modal-code">Repasse #REP-2024-401</p>
+</div>
+</div>
+<button class="text-on-primary-container hover:text-on-primary transition-colors" onclick="closeModal('modal-payout')">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="p-space-lg flex flex-col gap-space-md overflow-y-auto max-h-[819px]">
+<!-- Breakdown Card -->
+<div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-space-sm">
+<div class="flex justify-between items-center text-body-md font-body-md text-on-surface">
+<span>Aluguel Bruto Compensado:</span>
+<span class="font-semibold" id="payout-gross-val">R$ 10.000,00</span>
+</div>
+<div class="flex justify-between items-center text-body-md font-body-md text-error">
+<span>(-) Taxa de Administração Imobiliária (10%):</span>
+<span class="font-semibold" id="payout-fee-val">- R$ 1.000,00</span>
+</div>
+<div class="pt-2 border-t border-surface-container-high flex justify-between items-center text-headline-sm font-headline-sm font-bold text-secondary">
+<span>Valor Líquido a Transferir:</span>
+<span id="payout-net-val">R$ 9.000,00</span>
+</div>
+</div>
+<!-- Bank Details -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Dados Bancários do Favorecido</span>
+<div class="font-semibold text-primary text-base" id="payout-owner-name">Dr. Roberto Cardoso</div>
+<div class="font-mono text-body-sm text-on-surface-variant" id="payout-bank-info">Banco Itaú - Chave Pix CPF: 219.882.110-34</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Código de Autenticação Bancária (ID E2E)</label>
+<input class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md font-mono text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none" placeholder="E182901293819283019" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Data da Efetivação</label>
+<input class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md font-body-md text-on-surface focus:bg-surface-container-lowest focus:ring-2 focus:ring-secondary focus:outline-none" type="date" value="2024-10-15"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Anexar Comprovante do Repasse (TED / Pix)</label>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-[32px] text-outline group-hover:text-secondary transition-colors">upload_file</span>
+<span class="font-label-md text-label-md text-on-surface font-medium mt-1">Clique para anexar o comprovante bancário</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">PDF ou comprovante emitido pelo Internet Banking</span>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="bg-surface-container px-space-lg py-space-md flex items-center justify-between">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md font-medium transition-colors" onclick="closeModal('modal-payout')">
+          Cancelar
+        </button>
+<button class="px-5 py-2 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md font-semibold transition-all shadow-md flex items-center gap-2" onclick="confirmPayoutAction()">
+<span class="material-symbols-outlined text-[18px]">check_circle</span> Confirmar Repasse Realizado
+        </button>
+</div>
+</div>
+</div>
+<!-- MODAL: NOVA ENTRADA MANUAL -->
+<div class="fixed inset-0 z-50 hidden flex items-center justify-center bg-primary-container/60 backdrop-blur-sm p-4" id="modal-manual-entry">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-xl overflow-hidden flex flex-col">
+<div class="bg-primary text-on-primary px-space-lg py-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px]">post_add</span>
+<h2 class="font-headline-sm text-headline-sm font-bold">Lançamento Financeiro Manual</h2>
+</div>
+<button class="text-on-primary-container hover:text-on-primary" onclick="closeModal('modal-manual-entry')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Tipo de Entrada</label>
+<select class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary">
+<option>Recebimento de Aluguel Avulso</option>
+<option>Multa por Atraso / Rescisão</option>
+<option>Reembolso de Taxa de Condomínio / IPTU</option>
+<option>Serviço de Manutenção Repassado</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Valor (R$)</label>
+<input class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="0,00" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Data</label>
+<input class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold">Imóvel Referente</label>
+<select class="px-3 py-2 bg-surface-container-low rounded-lg text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary">
+<option>Casa Moderna com Ambientes Integrados #REF-8842</option>
+<option>Apto 402 Ed. Bellas Artes #REF-3211</option>
+<option>Cobertura Duplex Marina View #REF-6621</option>
+</select>
+</div>
+</div>
+<div class="bg-surface-container px-space-lg py-space-md flex justify-end gap-space-sm">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high font-label-md text-label-md" onclick="closeModal('modal-manual-entry')">Cancelar</button>
+<button class="px-4 py-2 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md font-semibold" onclick="triggerToast('Entrada manual cadastrada com sucesso!'); closeModal('modal-manual-entry')">Gravar Lançamento</button>
+</div>
+</div>
+</div>
+<!-- TOAST FEEDBACK ELEMENT -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none bg-primary text-on-primary px-space-md py-3 rounded-xl shadow-xl flex items-center gap-space-sm" id="toastNotification">
+<span class="material-symbols-outlined text-secondary-fixed text-[22px]">check_circle</span>
+<span class="font-body-md text-body-md font-medium" id="toastMessage">Ação realizada com sucesso.</span>
+</div>
+</div>
+<script>
+  // Tab Switcher Logic
+  function switchTab(tab) {
+    const tabs = ['invoices', 'payouts', 'audit'];
+    tabs.forEach(t => {
+      const content = document.getElementById(`tab-content-${t}`);
+      const btn = document.getElementById(`tab-btn-${t}`);
+      if (t === tab) {
+        content.classList.remove('hidden');
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+      } else {
+        content.classList.add('hidden');
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      }
+    });
+  }
+
+  // Filter Invoices by text search and status
+  let currentStatusFilter = 'ALL';
+  function setInvoiceStatusFilter(status) {
+    currentStatusFilter = status;
+    const filterBtns = {
+      'ALL': 'filter-all',
+      'PENDING': 'filter-pending',
+      'PAID': 'filter-paid',
+      'OVERDUE': 'filter-overdue'
+    };
+    Object.keys(filterBtns).forEach(k => {
+      const el = document.getElementById(filterBtns[k]);
+      if (k === status) {
+        el.className = 'px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-primary text-on-primary font-semibold';
+      } else {
+        el.className = 'px-3 py-1.5 rounded-lg text-label-sm font-label-sm bg-surface-container-low hover:bg-surface-container text-on-surface font-semibold';
+      }
+    });
+    filterInvoices();
+  }
+
+  function filterInvoices() {
+    const query = document.getElementById('invoiceSearch').value.toLowerCase();
+    const rows = document.querySelectorAll('.invoice-row');
+    rows.forEach(row => {
+      const status = row.getAttribute('data-status');
+      const searchData = row.getAttribute('data-search').toLowerCase();
+      const matchesSearch = searchData.includes(query);
+      const matchesStatus = currentStatusFilter === 'ALL' || status === currentStatusFilter;
+      if (matchesSearch && matchesStatus) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  // Modal Control Functions
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.remove('hidden');
+    }
+  }
+
+  function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+      modal.classList.add('hidden');
+    }
+  }
+
+  function openPaymentModal(code, tenant, property, amount, dueDate, interest) {
+    document.getElementById('modal-invoice-code').innerText = 'Fatura #' + code;
+    document.getElementById('modal-tenant-name').innerText = tenant;
+    document.getElementById('modal-property-name').innerText = property;
+    document.getElementById('modal-original-amount').innerText = 'R$ ' + amount;
+    document.getElementById('modal-due-date').innerText = 'Vencimento: ' + dueDate;
+    document.getElementById('modal-input-amount').value = amount;
+    openModal('modal-payment');
+  }
+
+  function openPayoutModal(code, owner, property, gross, fee, net, bank) {
+    document.getElementById('payout-modal-code').innerText = 'Ordem de Repasse #' + code;
+    document.getElementById('payout-owner-name').innerText = owner;
+    document.getElementById('payout-gross-val').innerText = 'R$ ' + gross;
+    document.getElementById('payout-fee-val').innerText = '- R$ ' + fee;
+    document.getElementById('payout-net-val').innerText = 'R$ ' + net;
+    document.getElementById('payout-bank-info').innerText = bank;
+    openModal('modal-payout');
+  }
+
+  function confirmPaymentAction() {
+    closeModal('modal-payment');
+    triggerToast('Baixa confirmada! O repasse ao proprietário correspondente foi liberado.');
+  }
+
+  function confirmPayoutAction() {
+    closeModal('modal-payout');
+    triggerToast('Repasse liquidado com sucesso e comprovante arquivado no histórico!');
+  }
+
+  // Global Period Selector
+  function setPeriod(period) {
+    const buttons = ['month', 'last', 'quarter', 'custom'];
+    buttons.forEach(p => {
+      const btn = document.getElementById(`periodBtn-${p}`);
+      if (p === period) {
+        btn.className = 'px-3 py-1.5 rounded font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold transition-all';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded font-label-md text-label-md text-on-primary-container hover:text-on-primary transition-all';
+      }
+    });
+    triggerToast(`Período atualizado para o filtro selecionado.`);
+  }
+
+  // Elegant Toast System
+  function triggerToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const msg = document.getElementById('toastMessage');
+    msg.innerText = message;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-24', 'opacity-0');
+    }, 3800);
+  }
+</script></main></div></body></html>

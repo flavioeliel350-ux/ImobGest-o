@@ -1,0 +1,732 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Dados da conta do usuário autenticado via Firebase Authentication",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "tipoPessoa": {
+          "type": "string",
+          "enum": ["PF", "PJ"]
+        },
+        "documento": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "isVistoriador": {
+          "type": "boolean"
+        },
+        "registroProfissional": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "areaAtuacao": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "nome", "email", "tipoPessoa", "documento", "isVistoriador", "createdAt"]
+    },
+    "UserFile": {
+      "title": "UserFile",
+      "description": "Metadados de arquivos armazenados no Firebase Storage por usuário",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "contentType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "size": {
+          "type": "number"
+        },
+        "storagePath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "downloadUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "category": {
+          "type": "string",
+          "enum": ["imovel", "vistoria", "manutencao", "documento", "documento_vistoriador", "outros"]
+        },
+        "uploadedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "fileName",
+        "contentType",
+        "size",
+        "storagePath",
+        "downloadUrl",
+        "category",
+        "uploadedAt"
+      ]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Imóvel publicado no catálogo público",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["disponivel", "indisponivel", "alugado", "vendido"]
+        },
+        "activeContractId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ref": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "purpose": {
+          "type": "string",
+          "enum": ["Alugar", "Comprar", "Ambos", "Temporada"]
+        },
+        "modalidade": {
+          "type": "string",
+          "enum": ["aluguel", "compra", "ambos"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "iptu": {
+          "type": "number"
+        },
+        "condo": {
+          "type": "number"
+        },
+        "condoIncluded": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "neighborhood": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "bedrooms": {
+          "type": "number"
+        },
+        "bedroomsNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "bathrooms": {
+          "type": "number"
+        },
+        "bathroomsNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "area": {
+          "type": "number"
+        },
+        "areaNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "parking": {
+          "type": "number"
+        },
+        "parkingNote": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "photoCount": {
+          "type": "number"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "fotos": {
+          "type": "array"
+        },
+        "gallery": {
+          "type": "array"
+        },
+        "exclusive": {
+          "type": "boolean"
+        },
+        "guaranteeTag": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "features": {
+          "type": "array"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "furnished": {
+          "type": "boolean"
+        },
+        "brokerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "brokerCreci": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "coordinates": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "ref",
+        "code",
+        "title",
+        "category",
+        "purpose",
+        "price",
+        "location",
+        "neighborhood",
+        "city",
+        "state",
+        "area",
+        "image",
+        "description",
+        "brokerName",
+        "brokerCreci",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Imóvel favoritado pelo usuário",
+      "type": "object",
+      "properties": {
+        "propertyId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["propertyId", "userId", "createdAt"]
+    },
+    "Proposal": {
+      "title": "Proposal",
+      "description": "Proposta de locação ou compra registrada pelo usuário",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "propertyRef": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "propertyTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "type": {
+          "type": "string",
+          "enum": ["aluguel", "compra"]
+        },
+        "amount": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "propertyRef", "propertyTitle", "type", "amount", "notes", "createdAtLabel", "createdAt"]
+    },
+    "WorkspaceRecord": {
+      "title": "WorkspaceRecord",
+      "description": "Documento operacional vinculado à conta do usuário (contratos, vistorias, laudos, chamados, faturas, repasses, auditoria)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["contract", "inspection", "room", "ticket", "tenantInvoice", "finInvoice", "payout", "audit"]
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "kind", "payload", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Mensagem direta entre interessado e dono do imóvel",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imovelId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imovelTitulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "donoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "donoNome": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "interessadoId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "interessadoNome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "remetenteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "texto": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "lida": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "imovelId",
+        "imovelTitulo",
+        "donoId",
+        "interessadoId",
+        "interessadoNome",
+        "remetenteId",
+        "texto",
+        "lida",
+        "createdAt"
+      ]
+    },
+    "Manutencao": {
+      "title": "Manutencao",
+      "description": "Chamado de manutenção predial com fotos salvas no Firebase Storage",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clienteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imovelId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imovelTitulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "proprietarioId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "number": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "category": {
+          "type": "string",
+          "enum": ["hidraulica", "eletrica", "estrutural", "outros"]
+        },
+        "room": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["alta", "media", "baixa"]
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "technician": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "sla": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "openedAt": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["aberto", "Em Andamento", "Aberto", "Concluído"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "descricao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "fotos": {
+          "type": "array"
+        },
+        "messages": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "number",
+        "title",
+        "category",
+        "room",
+        "urgency",
+        "unit",
+        "technician",
+        "sla",
+        "openedAt",
+        "status",
+        "description",
+        "fotos",
+        "messages",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Contrato": {
+      "title": "Contrato",
+      "description": "Contrato de aluguel ou compra fechado entre cliente e proprietário do imóvel",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imovelId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "imovelRef": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "imovelTitulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "imovelLocalizacao": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "imovelImagem": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "proprietarioId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "proprietarioNome": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "clienteId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clienteNome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clienteEmail": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "clienteDocumento": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "tipo": {
+          "type": "string",
+          "enum": ["aluguel", "compra"]
+        },
+        "valor": {
+          "type": "number"
+        },
+        "observacoes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pendente", "pago"]
+        },
+        "vencimento": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "pagoEm": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "imovelId",
+        "imovelTitulo",
+        "proprietarioId",
+        "clienteId",
+        "clienteNome",
+        "tipo",
+        "valor",
+        "status",
+        "vencimento",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Perfil e dados da conta do usuário autenticado"
+    },
+    "/users/{userId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/UserFile" },
+      "description": "Metadados de arquivos enviados pelo usuário ao Firebase Storage"
+    },
+    "/users/{userId}/favorites/{propertyId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Imóveis favoritados pelo usuário"
+    },
+    "/users/{userId}/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/Proposal" },
+      "description": "Propostas enviadas pelo usuário"
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/WorkspaceRecord" },
+      "description": "Registros operacionais do usuário (contratos, vistorias, chamados, faturas e repasses)"
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Catálogo público de imóveis (legado)"
+    },
+    "/imoveis/{imovelId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Catálogo público oficial de imóveis com ownerId, fotos e status"
+    },
+    "/contratos/{contratoId}": {
+      "schema": { "$ref": "#/entities/Contrato" },
+      "description": "Contratos de locação e compra entre clientes e proprietários"
+    },
+    "/manutencoes/{manutencaoId}": {
+      "schema": { "$ref": "#/entities/Manutencao" },
+      "description": "Chamados de manutenção predial do usuário com array fotos"
+    },
+    "/mensagens/{mensagemId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Mensagens diretas entre interessados (PF/PJ) e donos dos imóveis"
+    }
+  }
+}

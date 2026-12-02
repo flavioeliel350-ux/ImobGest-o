@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed-variant":"#00513c","inverse-on-surface":"#eff1f3","secondary-container":"#8bf3cb","surface-bright":"#f8f9fb","primary-fixed":"#d3e4fb","inverse-surface":"#2d3133","on-primary-fixed-variant":"#38485b","background":"#f8f9fb","surface-container-low":"#f2f4f6","on-error-container":"#93000a","primary-container":"#132435","outline-variant":"#c4c6cd","inverse-primary":"#b7c8df","surface-dim":"#d8dadc","surface-container-high":"#e6e8ea","on-tertiary-fixed-variant":"#2d486d","tertiary-container":"#012347","on-surface":"#191c1e","on-tertiary-container":"#718bb5","primary-fixed-dim":"#b7c8df","tertiary":"#000d21","primary":"#000e1d","surface-container-highest":"#e0e3e5","on-primary":"#ffffff","surface":"#f8f9fb","tertiary-fixed":"#d5e3ff","secondary":"#006c50","secondary-fixed":"#8ef6ce","on-secondary-fixed":"#002116","surface-variant":"#e0e3e5","on-tertiary-fixed":"#001c3b","on-error":"#ffffff","error":"#ba1a1a","on-surface-variant":"#44474c","on-primary-fixed":"#0b1d2d","surface-tint":"#4f6073","on-primary-container":"#7b8ca0","on-background":"#191c1e","on-tertiary":"#ffffff","outline":"#74777d","secondary-fixed-dim":"#72dab2","tertiary-fixed-dim":"#adc8f5","on-secondary-container":"#007054","error-container":"#ffdad6","on-secondary":"#ffffff","surface-container":"#eceef0","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","space-md":"1rem","space-lg":"1.5rem","gutter-mobile":"0.75rem","gutter":"1.5rem","margin":"2rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-primary-container text-on-primary shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="h-16 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="ImobGestao Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBDhRS-HvKNfDdxpeLbLCLb97hK7kmehDeIvrLZVnIeD_FMfsIxEV4Yb1QvYwwj-cO_Lz2jYvxMmlTwHh_JWHIgOApCQ3aV7AeCkFd1xqxQhwU2aZh5qCuzzgZJIuGRjcVztEFEyH05UsyJK0VMQm4x_AiTgw85NHzqsqA_i5xUnFKyYUjVqvbHhtaYzaU5Uq1xJ16V8tbVG-uTntJF63l_5MPTtCLjggGMQXaClpPQYg"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">ImobGestão</span><span class="font-label-sm text-label-sm text-on-primary-container tracking-wider uppercase">Locação &amp; Gestão</span></div></div></div><nav class="hidden xl:flex items-center gap-space-sm" data-active-classes="text-on-primary bg-primary rounded-lg font-label-lg"><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="imoveis" href="#">Imóveis</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="faturas" href="#">Minhas Faturas</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="vistorias" href="#">Vistorias</a><a class="px-space-md py-space-xs transition-all text-on-primary bg-primary rounded-lg font-label-lg" data-path="manutencao" href="#" aria-current="page">Manutenção</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" data-path="cadastro-imovel" href="#">Cadastrar Imóvel</a></nav><div class="flex items-center gap-space-md"><button aria-label="Notificações e Chamados" class="relative p-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-fixed"></span></button><div class="h-5 w-[1px] bg-primary"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-sm text-label-sm text-on-primary leading-tight">Gestor Operacional</span><span class="font-body-sm text-body-sm text-on-primary-container leading-tight">gestor@imobgestao.com</span></div></div><button aria-label="Sair do Sistema" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-all font-label-sm text-label-sm" type="button"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden lg:inline">Sair</span></button></div></div></header><div><main class="w-full min-h-screen pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Sub-Header / Operational Context Banner -->
+<section class="w-full bg-primary text-on-primary px-margin py-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-secondary-fixed flex items-center justify-center shadow-inner">
+<span class="material-symbols-outlined text-[28px]">handyman</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs text-on-primary-container">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Gestão Predial &amp; Obras</span>
+<span>•</span>
+<span class="font-label-sm text-label-sm">Unidade 402 - Edifício Horizonte</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-primary tracking-tight">Central de Manutenção</h1>
+</div>
+</div>
+<!-- Quick Navigation & Pending Badges -->
+<div class="flex items-center gap-space-md flex-wrap">
+<button class="group flex items-center gap-space-sm px-space-md py-space-sm bg-primary-container text-on-primary hover:bg-surface-container-highest hover:text-on-surface transition-all rounded-lg" type="button">
+<span class="font-label-lg text-label-lg">Meus chamados</span>
+<span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm">3 ativos</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<div class="hidden lg:flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-container/60 text-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm">Tempo médio de resposta: 2h</span>
+</div>
+</div>
+</section>
+<!-- Main Management Area: Dual Panel (New Ticket Form + Live Interactive Chat) -->
+<div class="w-full p-margin grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- LEFT PANEL: Abertura de Novo Chamado (Colunas 1 a 7) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm flex flex-col gap-space-lg">
+<!-- Section Header -->
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">Novo Registro</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Abrir Novo Chamado de Manutenção</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+              Relate a inconformidade na unidade para análise da equipe técnica e encaminhamento do prestador.
+            </p>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[28px]">build_circle</span>
+</div>
+<form class="flex flex-col gap-space-lg" id="maintenanceForm" onsubmit="event.preventDefault(); triggerSubmitFeedback();">
+<!-- Categoria Selection -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface">Selecione uma Categoria <span class="text-error">*</span></label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Classificação técnica</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm" id="categoryChips">
+<!-- Categoria 1: Hidráulica -->
+<button class="category-btn active flex flex-col items-center justify-center p-space-md rounded-lg text-center transition-all bg-primary-container text-on-primary shadow-sm" data-cat="hidraulica" type="button">
+<span class="material-symbols-outlined text-[24px] mb-space-xs text-secondary-fixed">water_drop</span>
+<span class="font-label-md text-label-md">Hidráulica</span>
+</button>
+<!-- Categoria 2: Elétrica -->
+<button class="category-btn flex flex-col items-center justify-center p-space-md rounded-lg text-center transition-all bg-surface-container-low text-on-surface hover:bg-surface-container-high" data-cat="eletrica" type="button">
+<span class="material-symbols-outlined text-[24px] mb-space-xs text-outline">bolt</span>
+<span class="font-label-md text-label-md">Elétrica</span>
+</button>
+<!-- Categoria 3: Estrutural -->
+<button class="category-btn flex flex-col items-center justify-center p-space-md rounded-lg text-center transition-all bg-surface-container-low text-on-surface hover:bg-surface-container-high" data-cat="estrutural" type="button">
+<span class="material-symbols-outlined text-[24px] mb-space-xs text-outline">domain</span>
+<span class="font-label-md text-label-md">Estrutural</span>
+</button>
+<!-- Categoria 4: Pintura/Outros -->
+<button class="category-btn flex flex-col items-center justify-center p-space-md rounded-lg text-center transition-all bg-surface-container-low text-on-surface hover:bg-surface-container-high" data-cat="outros" type="button">
+<span class="material-symbols-outlined text-[24px] mb-space-xs text-outline">format_paint</span>
+<span class="font-label-md text-label-md">Pintura/Outros</span>
+</button>
+</div>
+</div>
+<!-- Urgency & Locality Details -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="localizacao">Cômodo / Localização</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg outline-none focus:bg-surface-bright placeholder:text-outline-variant" id="localizacao" placeholder="Ex: Cozinha, Banheiro Suíte..." type="text" value="Banheiro Social">
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface" for="gravidade">Grau de Urgência</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-md py-2.5 rounded-lg outline-none focus:bg-surface-bright" id="gravidade">
+<option value="alta">Alta (Impacto imediato no imóvel)</option>
+<option selected="" value="media">Média (Inconformidade localizada)</option>
+<option value="baixa">Baixa (Reparo preventivo/estético)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Descrição do Problema -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface" for="descricao">Descrição do problema <span class="text-error">*</span></label>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="charCounter">0/500</span>
+</div>
+<textarea class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md p-space-md rounded-lg outline-none focus:bg-surface-container-lowest transition-all placeholder:text-outline resize-none" id="descricao" maxlength="500" placeholder="Descreva detalhadamente o que aconteceu, ruídos incomuns, tempo de ocorrência e impacto..." rows="4"></textarea>
+</div>
+<!-- Fotos do Problema (Drag and Drop Zone) -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md text-on-surface">Fotos do Problema</label>
+<div class="group relative flex flex-col items-center justify-center p-space-xl rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer text-center" id="dropZone">
+<input accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" id="fileUpload" multiple="" type="file">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest group-hover:scale-105 transition-transform flex items-center justify-center text-primary-container mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[30px]">add_photo_alternate</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">Adicionar Fotografias</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Arraste os arquivos aqui ou clique para buscar do dispositivo (PNG, JPG até 10MB)</p>
+</div>
+<!-- Upload Thumbnails preview -->
+<div class="grid grid-cols-4 gap-space-sm mt-space-xs" id="imagePreviews">
+<div class="relative rounded-lg overflow-hidden h-16 bg-surface-container-high flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="High resolution realistic photograph of leaking pipe connection under a residential sink with small water drops on clean ceramic tiles in daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5EwZ5ScKNlZCy7Dd9bYHP7oeDPOcRw8MSd7_MaU1udJnIq7_lEpZ1pUjHLw0wM8UkGezS4PAnNZ7B57sbkLHK8KidMheJy3aD4SuJygtuX7ADRCMcT6bHjd-SIgQYjOFZdcCOTWTxbv4p-qBl_7GPM0PNQQFfuE1fQzFv_E87vW7btP32CyPcFRJHbUYyn76QoPrEQlai8zwjRLE8WTPMUOBZ72QI93r7X7fEj1AY">
+<span class="absolute top-1 right-1 bg-surface-container-lowest/80 text-on-surface p-0.5 rounded-full cursor-pointer hover:bg-error hover:text-on-error transition-colors">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</span>
+</div>
+<div class="relative rounded-lg overflow-hidden h-16 bg-surface-container-high flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Macro clear view of moisture mark and damp spot along the lower joint of a white bathroom wall tile inside an apartment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNw1J0WvFhQmespFGWnsae4HLY_rrZgGUgxsOPSPPRMHtbHMP1imZURwjbbloiQ9QFYkfXgH-ayLaa9dzxp5RPJ9f7ICZ5jvaVCwGS4g14yWlt546lrwXO3BDOFG6-3LN8zkGJ5vCfV__DBWHBeeXcnaujcwSYywkQOeSjH-sP9xczQ1Gf8O65pYooasca00riN1WA7ahi6UTiu1ZmHUhNd0Uj5gqsGluZZ1RFO1-Y">
+<span class="absolute top-1 right-1 bg-surface-container-lowest/80 text-on-surface p-0.5 rounded-full cursor-pointer hover:bg-error hover:text-on-error transition-colors">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</span>
+</div>
+<div class="rounded-lg h-16 bg-surface-container-low flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+</div>
+</div>
+<!-- Submit CTA -->
+<div class="flex items-center justify-between pt-space-sm">
+<button class="px-space-lg py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all rounded-lg" type="button">
+              Limpar dados
+            </button>
+<button class="flex items-center gap-space-sm px-space-xl py-space-md bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow-sm hover:bg-primary transition-all active:scale-[0.99]" id="submitBtn" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+              Enviar Problema
+            </button>
+</div>
+</form>
+</div>
+<!-- Quick Guidance Pill -->
+<div class="bg-secondary-container/40 p-space-md rounded-xl flex items-center gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[24px]">info</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-secondary-fixed-variant">Atenção em Emergências</span>
+<span class="font-body-sm text-body-sm text-on-secondary-container">Para vazamentos graves ou curto-circuito com risco iminente, contate a portaria ou o plantão 24h via WhatsApp.</span>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Chat de Acompanhamento (Chamado #34) (Colunas 8 a 12) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm flex flex-col h-[740px] overflow-hidden">
+<!-- Chat Header -->
+<div class="p-space-md bg-primary-container text-on-primary flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-[22px]">plumbing</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg tracking-tight">Chamado #34</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase font-semibold">Em Andamento</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-primary-container truncate max-w-[220px]">Vazamento Hidráulico - Banheiro</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="p-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-colors" title="Mais opções do chamado" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Chat Metadata Status Bar -->
+<div class="bg-surface-container px-space-md py-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            Técnico: Carlos M. (Encanador credenciado)
+          </span>
+<span>SLA: Resolução até hoje 18h</span>
+</div>
+<!-- Message History Feed -->
+<div class="flex-1 p-space-md overflow-y-auto flex flex-col gap-space-md bg-surface-container-low" id="chatStream">
+<!-- System Event Marker -->
+<div class="flex justify-center my-space-xs">
+<span class="px-space-md py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+              Chamado aberto em 24/10 às 09:14 por Você (Cliente)
+            </span>
+</div>
+<!-- Message 1: Cliente -->
+<div class="flex flex-col items-start max-w-[85%] self-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1 ml-2">Você (Cliente)</span>
+<div class="bg-surface-container-lowest text-on-surface p-space-md rounded-2xl rounded-tl-sm shadow-sm">
+<p class="font-body-md text-body-md">
+                Bom dia! Notei uma poça d’água sob o gabinete da pia do banheiro social. Aparenta vir da junta do sifão logo ao ligar a torneira.
+              </p>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-1 ml-2">09:16</span>
+</div>
+<!-- Message 2: Responsável Técnico / Imobiliária -->
+<div class="flex flex-col items-end max-w-[85%] self-end">
+<span class="font-label-sm text-label-sm text-primary mb-1 mr-2 font-medium">Carlos Mendes (Responsável Técnico)</span>
+<div class="bg-primary-container text-on-primary p-space-md rounded-2xl rounded-tr-sm shadow-sm">
+<p class="font-body-md text-body-md">
+                Olá! Chamado recebido e validado. Já notificamos a assistência autorizada. Pode confirmar se fechou o registro geral sob a pia por precaução?
+              </p>
+</div>
+<div class="flex items-center gap-1 mt-1 mr-2 text-outline">
+<span class="font-body-sm text-body-sm">09:32</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">done_all</span>
+</div>
+</div>
+<!-- Message 3: Cliente (Com foto enviada) -->
+<div class="flex flex-col items-start max-w-[85%] self-start">
+<span class="font-label-sm text-label-sm text-on-surface-variant mb-1 ml-2">Você (Cliente)</span>
+<div class="bg-surface-container-lowest text-on-surface p-space-md rounded-2xl rounded-tl-sm shadow-sm flex flex-col gap-space-sm">
+<p class="font-body-md text-body-md">
+                Sim, fechei a borboleta do registro. Segue foto da conexão onde o gotejamento está concentrado:
+              </p>
+<div class="w-48 h-32 rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Clear detailed close-up shot of a white PVC plumbing siphon below a modern bathroom vanity cabinet showing a tiny drop of clear water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfnrX4lKcuZavVz0p5qPCVcrHjueAGzg73NhrkI-ajNMmr98DMGDcRQy6Ua_SQF-g7atuO-xiU_uUbToE7ZkpIrr6P389yPtMutgtxXCWqs5VD8soOmN6cvB_zscUGMaIDNx0c5Y_yQN2_7MRfuz-_7FRjz7zfXDpdrPfa7sMhk_ExJx4GZfvDLcz42WvNykz8vWvU-U64zICQFlkxxKUh62BztST4e0Khs9gQdhNC">
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-outline mt-1 ml-2">09:41</span>
+</div>
+<!-- Message 4: Responsável Técnico -->
+<div class="flex flex-col items-end max-w-[85%] self-end">
+<span class="font-label-sm text-label-sm text-primary mb-1 mr-2 font-medium">Carlos Mendes (Responsável Técnico)</span>
+<div class="bg-primary-container text-on-primary p-space-md rounded-2xl rounded-tr-sm shadow-sm">
+<p class="font-body-md text-body-md">
+                Excelente registro. O prestador já está com a peça de substituição em rota. Previsão de chegada entre 14:00 e 15:00 na sua unidade.
+              </p>
+</div>
+<div class="flex items-center gap-1 mt-1 mr-2 text-outline">
+<span class="font-body-sm text-body-sm">10:05</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">done_all</span>
+</div>
+</div>
+</div>
+<!-- Chat Input Footer -->
+<div class="p-space-md bg-surface-container-lowest">
+<form class="flex items-center gap-space-sm" id="chatForm" onsubmit="event.preventDefault(); appendChatMessage();">
+<button class="p-space-xs text-outline hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors" title="Anexar arquivo" type="button">
+<span class="material-symbols-outlined text-[22px]">attach_file</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md pl-space-md pr-space-md py-2.5 rounded-full outline-none focus:bg-surface-container-lowest placeholder:text-outline-variant transition-all" id="chatInput" placeholder="Digite algo para o técnico..." type="text">
+</div>
+<!-- Botão de Envio Circular e Ícone Send -->
+<button class="w-10 h-10 rounded-full bg-secondary hover:bg-on-secondary-container text-on-secondary flex items-center justify-center transition-transform active:scale-95 shadow-sm" id="chatSendBtn" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</form>
+<div class="flex items-center justify-between mt-1 px-space-xs">
+<span class="font-body-sm text-body-sm text-outline">Pressione Enter para enviar</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Canal criptografado</span>
+</div>
+</div>
+</div>
+<!-- Historical Ticket Card Compact Overview -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Chamados Anteriores</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">12 chamados finalizados e arquivados</span>
+</div>
+</div>
+<button class="text-secondary hover:text-on-secondary-container font-label-md text-label-md flex items-center gap-0.5" type="button">
+          Ver histórico
+          <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Category Selection Toggle
+  const categoryButtons = document.querySelectorAll('.category-btn');
+  categoryButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      categoryButtons.forEach(b => {
+        b.classList.remove('active', 'bg-primary-container', 'text-on-primary', 'shadow-sm');
+        b.classList.add('bg-surface-container-low', 'text-on-surface');
+        const icon = b.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.classList.remove('text-secondary-fixed');
+          icon.classList.add('text-outline');
+        }
+      });
+      btn.classList.add('active', 'bg-primary-container', 'text-on-primary', 'shadow-sm');
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+      const activeIcon = btn.querySelector('.material-symbols-outlined');
+      if (activeIcon) {
+        activeIcon.classList.add('text-secondary-fixed');
+        activeIcon.classList.remove('text-outline');
+      }
+    });
+  });
+
+  // Character counter for problem description
+  const descTextarea = document.getElementById('descricao');
+  const charCounter = document.getElementById('charCounter');
+  if (descTextarea && charCounter) {
+    descTextarea.addEventListener('input', (e) => {
+      const currentLength = e.target.value.length;
+      charCounter.textContent = `${currentLength}/500`;
+    });
+  }
+
+  // Interactive Live Chat appending simulation
+  function appendChatMessage() {
+    const chatInput = document.getElementById('chatInput');
+    const chatStream = document.getElementById('chatStream');
+    if (!chatInput || !chatStream) return;
+
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    const now = new Date();
+    const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+    // Create client message element
+    const messageContainer = document.createElement('div');
+    messageContainer.className = 'flex flex-col items-start max-w-[85%] self-start animate-fade-in';
+    messageContainer.innerHTML = `
+      <span class="font-label-sm text-label-sm text-on-surface-variant mb-1 ml-2">Você (Cliente)</span>
+      <div class="bg-surface-container-lowest text-on-surface p-space-md rounded-2xl rounded-tl-sm shadow-sm">
+        <p class="font-body-md text-body-md">${escapeHTML(text)}</p>
+      </div>
+      <span class="font-body-sm text-body-sm text-outline mt-1 ml-2">${timeStr}</span>
+    `;
+
+    chatStream.appendChild(messageContainer);
+    chatInput.value = '';
+    chatStream.scrollTop = chatStream.scrollHeight;
+
+    // Simulate technical support reply after 1.5s
+    setTimeout(() => {
+      const autoReply = document.createElement('div');
+      autoReply.className = 'flex flex-col items-end max-w-[85%] self-end animate-fade-in';
+      autoReply.innerHTML = `
+        <span class="font-label-sm text-label-sm text-primary mb-1 mr-2 font-medium">Carlos Mendes (Responsável Técnico)</span>
+        <div class="bg-primary-container text-on-primary p-space-md rounded-2xl rounded-tr-sm shadow-sm">
+          <p class="font-body-md text-body-md">Recebido! Registramos a sua observação no prontuário do chamado #34.</p>
+        </div>
+        <div class="flex items-center gap-1 mt-1 mr-2 text-outline">
+          <span class="font-body-sm text-body-sm">${timeStr}</span>
+          <span class="material-symbols-outlined text-[14px] text-secondary">done_all</span>
+        </div>
+      `;
+      chatStream.appendChild(autoReply);
+      chatStream.scrollTop = chatStream.scrollHeight;
+    }, 1400);
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, 
+      tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag)
+    );
+  }
+
+  function triggerSubmitFeedback() {
+    const btn = document.getElementById('submitBtn');
+    if (!btn) return;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Processando...`;
+    btn.disabled = true;
+
+    setTimeout(() => {
+      btn.innerHTML = `<span class="material-symbols-outlined text-[18px] text-secondary-fixed">check_circle</span> Chamado Criado!`;
+      btn.classList.add('bg-secondary');
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        btn.classList.remove('bg-secondary');
+        const desc = document.getElementById('descricao');
+        if (desc) desc.value = '';
+        if (charCounter) charCounter.textContent = '0/500';
+      }, 2500);
+    }, 1000);
+  }
+</script></main></div>
+
+
+
+</body></html>

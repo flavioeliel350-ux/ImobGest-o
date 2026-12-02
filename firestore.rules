@@ -1,0 +1,648 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Health check document for client SDK startup validation
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Global hardened primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isOwner(userId) && isVerifiedUser();
+    }
+
+    function userExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function userIsVistoriador(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data.isVistoriador == true;
+    }
+
+    // Validation Blueprint: UserProfile (Etapa 2)
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'nome', 'email', 'tipoPessoa', 'documento', 'isVistoriador', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'nome', 'email', 'tipoPessoa', 'documento', 'isVistoriador',
+          'registroProfissional', 'areaAtuacao', 'createdAt', 'updatedAt'
+        ])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.nome is string && data.nome.size() >= 1 && data.nome.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && data.tipoPessoa in ['PF', 'PJ']
+        && data.documento is string && data.documento.size() <= 32
+        && data.isVistoriador is bool
+        && (!('registroProfissional' in data) || (data.registroProfissional is string && data.registroProfissional.size() >= 1 && data.registroProfissional.size() <= 64))
+        && (!('areaAtuacao' in data) || (data.areaAtuacao is string && data.areaAtuacao.size() <= 240))
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    // Validation Blueprint: UserFile (Firebase Storage metadata under user_uploads/{uid}/...)
+    function isValidUserFile(data, userId, fileId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'fileName', 'contentType', 'size',
+          'storagePath', 'downloadUrl', 'category', 'uploadedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'fileName', 'contentType', 'size',
+          'storagePath', 'downloadUrl', 'category', 'uploadedAt'
+        ])
+        && data.id == fileId
+        && isValidId(data.id)
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.contentType is string && data.contentType.size() >= 1 && data.contentType.size() <= 120
+        && data.size is number && data.size >= 0 && data.size <= 10485760
+        && data.storagePath is string && data.storagePath.size() >= 1 && data.storagePath.size() <= 500
+        && data.storagePath.split('/').size() >= 3
+        && data.storagePath.split('/')[0] == 'user_uploads'
+        && data.storagePath.split('/')[1] == userId
+        && data.downloadUrl is string && data.downloadUrl.size() >= 1 && data.downloadUrl.size() <= 2048
+        && data.category in [
+          'imovel', 'vistoria', 'manutencao', 'documento', 'documento_vistoriador', 'outros'
+        ]
+        && data.uploadedAt is timestamp;
+    }
+
+    // Validation Blueprint: Favorite
+    function isValidFavorite(data, userId, propertyId) {
+      return data.keys().hasAll(['propertyId', 'userId', 'createdAt'])
+        && data.keys().hasOnly(['propertyId', 'userId', 'createdAt'])
+        && data.propertyId == propertyId
+        && isValidId(data.propertyId)
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: Proposal
+    function isValidProposal(data, userId, proposalId) {
+      return data.keys().hasAll([
+          'id', 'userId', 'propertyRef', 'propertyTitle',
+          'type', 'amount', 'notes', 'createdAtLabel', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'userId', 'propertyRef', 'propertyTitle',
+          'type', 'amount', 'notes', 'createdAtLabel', 'createdAt'
+        ])
+        && data.id == proposalId
+        && isValidId(data.id)
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.propertyRef is string && data.propertyRef.size() >= 1 && data.propertyRef.size() <= 40
+        && data.propertyTitle is string && data.propertyTitle.size() >= 1 && data.propertyTitle.size() <= 180
+        && data.type in ['aluguel', 'compra']
+        && data.amount is string && data.amount.size() >= 1 && data.amount.size() <= 60
+        && data.notes is string && data.notes.size() <= 1000
+        && data.createdAtLabel is string && data.createdAtLabel.size() >= 1 && data.createdAtLabel.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: WorkspaceRecord
+    function isValidWorkspaceRecord(data, userId, recordId) {
+      return data.keys().hasAll(['id', 'userId', 'kind', 'payload', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'userId', 'kind', 'payload', 'createdAt', 'updatedAt'])
+        && data.id == recordId
+        && isValidId(data.id)
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.kind in [
+          'contract', 'inspection', 'room', 'ticket',
+          'tenantInvoice', 'finInvoice', 'payout', 'audit'
+        ]
+        && data.payload is map
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Public Property / Imovel Catalog
+    function isValidProperty(data, propertyId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'ref', 'code', 'title', 'category', 'purpose',
+          'price', 'location', 'neighborhood', 'city', 'state',
+          'area', 'image', 'description', 'brokerName', 'brokerCreci',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'status', 'activeContractId', 'ref', 'code', 'title', 'category', 'purpose', 'modalidade',
+          'price', 'iptu', 'condo', 'condoIncluded', 'location', 'neighborhood',
+          'city', 'state', 'bedrooms', 'bedroomsNote', 'bathrooms', 'bathroomsNote',
+          'area', 'areaNote', 'parking', 'parkingNote', 'photoCount', 'image',
+          'fotos', 'gallery', 'exclusive', 'guaranteeTag', 'highlightNote', 'features',
+          'description', 'furnished', 'brokerName', 'brokerCreci', 'coordinates',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id == propertyId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && (!('status' in data) || data.status in ['disponivel', 'indisponivel', 'alugado', 'vendido'])
+        && (!('activeContractId' in data) || isValidId(data.activeContractId))
+        && data.ref is string && data.ref.size() >= 1 && data.ref.size() <= 40
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 40
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.purpose in ['Alugar', 'Comprar', 'Ambos', 'Temporada']
+        && (!('modalidade' in data) || data.modalidade in ['aluguel', 'compra', 'ambos'])
+        && data.price is number && data.price >= 0
+        && (!('iptu' in data) || (data.iptu is number && data.iptu >= 0))
+        && (!('condo' in data) || (data.condo is number && data.condo >= 0))
+        && (!('condoIncluded' in data) || data.condoIncluded is bool)
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 240
+        && data.neighborhood is string && data.neighborhood.size() >= 1 && data.neighborhood.size() <= 100
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 100
+        && data.state is string && data.state.size() >= 1 && data.state.size() <= 10
+        && (!('bedrooms' in data) || data.bedrooms is number)
+        && (!('bedroomsNote' in data) || (data.bedroomsNote is string && data.bedroomsNote.size() <= 80))
+        && (!('bathrooms' in data) || data.bathrooms is number)
+        && (!('bathroomsNote' in data) || (data.bathroomsNote is string && data.bathroomsNote.size() <= 80))
+        && data.area is number && data.area >= 0
+        && (!('areaNote' in data) || (data.areaNote is string && data.areaNote.size() <= 80))
+        && (!('parking' in data) || data.parking is number)
+        && (!('parkingNote' in data) || (data.parkingNote is string && data.parkingNote.size() <= 80))
+        && (!('photoCount' in data) || data.photoCount is number)
+        && data.image is string && data.image.size() >= 1 && data.image.size() <= 2048
+        && (!('fotos' in data) || (data.fotos is list && data.fotos.size() <= 20 && (data.fotos.size() == 0 || (data.fotos[0] is string && data.fotos[0].size() <= 2048))))
+        && (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 20 && (data.gallery.size() == 0 || data.gallery[0] is map)))
+        && (!('exclusive' in data) || data.exclusive is bool)
+        && (!('guaranteeTag' in data) || (data.guaranteeTag is string && data.guaranteeTag.size() <= 60))
+        && (!('highlightNote' in data) || (data.highlightNote is string && data.highlightNote.size() <= 240))
+        && (!('features' in data) || (data.features is list && data.features.size() <= 30 && (data.features.size() == 0 || data.features[0] is string)))
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 4000
+        && (!('furnished' in data) || data.furnished is bool)
+        && data.brokerName is string && data.brokerName.size() >= 1 && data.brokerName.size() <= 120
+        && data.brokerCreci is string && data.brokerCreci.size() >= 1 && data.brokerCreci.size() <= 60
+        && (!('coordinates' in data) || data.coordinates is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: DirectMessage (/mensagens/{mensagemId})
+    function isValidMensagem(data, mensagemId) {
+      return data.keys().hasAll([
+          'id', 'imovelId', 'imovelTitulo', 'donoId',
+          'interessadoId', 'interessadoNome', 'remetenteId',
+          'texto', 'lida', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'imovelId', 'imovelTitulo', 'donoId', 'donoNome',
+          'interessadoId', 'interessadoNome', 'remetenteId',
+          'texto', 'lida', 'createdAt'
+        ])
+        && data.id == mensagemId
+        && isValidId(data.id)
+        && isValidId(data.imovelId)
+        && data.imovelTitulo is string && data.imovelTitulo.size() >= 1 && data.imovelTitulo.size() <= 180
+        && isValidId(data.donoId)
+        && (!('donoNome' in data) || (data.donoNome is string && data.donoNome.size() <= 120))
+        && isValidId(data.interessadoId)
+        && data.donoId != data.interessadoId
+        && data.interessadoNome is string && data.interessadoNome.size() >= 1 && data.interessadoNome.size() <= 120
+        && isValidId(data.remetenteId)
+        && (data.remetenteId == data.donoId || data.remetenteId == data.interessadoId)
+        && data.texto is string && data.texto.size() >= 1 && data.texto.size() <= 2000
+        && data.lida is bool
+        && data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: Manutencao (/manutencoes/{manutencaoId})
+    function isValidManutencao(data, manutencaoId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'number', 'title', 'category', 'room',
+          'urgency', 'unit', 'technician', 'sla', 'openedAt', 'status',
+          'description', 'fotos', 'messages', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'clienteId', 'imovelId', 'imovelTitulo', 'proprietarioId',
+          'number', 'title', 'category', 'room',
+          'urgency', 'unit', 'technician', 'sla', 'openedAt', 'status',
+          'description', 'descricao', 'fotos', 'messages', 'createdAt', 'updatedAt'
+        ])
+        && data.id == manutencaoId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && (!('clienteId' in data) || isValidId(data.clienteId))
+        && (!('imovelId' in data) || isValidId(data.imovelId))
+        && (!('imovelTitulo' in data) || (data.imovelTitulo is string && data.imovelTitulo.size() >= 1 && data.imovelTitulo.size() <= 180))
+        && (!('proprietarioId' in data) || isValidId(data.proprietarioId))
+        && data.number is number && data.number >= 1
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.category in ['hidraulica', 'eletrica', 'estrutural', 'outros']
+        && data.room is string && data.room.size() >= 1 && data.room.size() <= 120
+        && data.urgency in ['alta', 'media', 'baixa']
+        && data.unit is string && data.unit.size() <= 120
+        && data.technician is string && data.technician.size() <= 120
+        && data.sla is string && data.sla.size() <= 120
+        && data.openedAt is string && data.openedAt.size() <= 160
+        && data.status in ['aberto', 'Em Andamento', 'Aberto', 'Concluído']
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 2000
+        && (!('descricao' in data) || (data.descricao is string && data.descricao.size() >= 1 && data.descricao.size() <= 2000))
+        && data.fotos is list && data.fotos.size() <= 20
+        && (data.fotos.size() == 0 || (data.fotos[0] is string && data.fotos[0].size() <= 2048))
+        && data.messages is list && data.messages.size() <= 200
+        && (data.messages.size() == 0 || data.messages[0] is map)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: Contrato (/contratos/{contratoId})
+    function isValidContrato(data, contratoId) {
+      return data.keys().hasAll([
+          'id', 'imovelId', 'imovelTitulo', 'proprietarioId', 'clienteId',
+          'clienteNome', 'tipo', 'valor', 'status', 'vencimento',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'imovelId', 'imovelRef', 'imovelTitulo', 'imovelLocalizacao', 'imovelImagem',
+          'proprietarioId', 'proprietarioNome', 'clienteId', 'clienteNome', 'clienteEmail',
+          'clienteDocumento', 'tipo', 'valor', 'observacoes', 'status', 'vencimento',
+          'createdAt', 'pagoEm', 'updatedAt'
+        ])
+        && data.id == contratoId
+        && isValidId(data.id)
+        && isValidId(data.imovelId)
+        && (!('imovelRef' in data) || (data.imovelRef is string && data.imovelRef.size() <= 40))
+        && data.imovelTitulo is string && data.imovelTitulo.size() >= 1 && data.imovelTitulo.size() <= 180
+        && (!('imovelLocalizacao' in data) || (data.imovelLocalizacao is string && data.imovelLocalizacao.size() <= 240))
+        && (!('imovelImagem' in data) || (data.imovelImagem is string && data.imovelImagem.size() <= 2048))
+        && isValidId(data.proprietarioId)
+        && (!('proprietarioNome' in data) || (data.proprietarioNome is string && data.proprietarioNome.size() <= 120))
+        && isValidId(data.clienteId)
+        && data.proprietarioId != data.clienteId
+        && data.clienteNome is string && data.clienteNome.size() >= 1 && data.clienteNome.size() <= 120
+        && (!('clienteEmail' in data) || (data.clienteEmail is string && data.clienteEmail.size() <= 180))
+        && (!('clienteDocumento' in data) || (data.clienteDocumento is string && data.clienteDocumento.size() <= 32))
+        && data.tipo in ['aluguel', 'compra']
+        && data.valor is number && data.valor >= 0
+        && (!('observacoes' in data) || (data.observacoes is string && data.observacoes.size() <= 1000))
+        && data.status in ['pendente', 'pago']
+        && data.vencimento is string && data.vencimento.size() >= 1 && data.vencimento.size() <= 40
+        && data.createdAt is timestamp
+        && (!('pagoEm' in data) || data.pagoEm is timestamp)
+        && data.updatedAt is timestamp;
+    }
+
+    // Users collection (PII isolated strictly to owner; no blanket list)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().isVistoriador == false
+        && !('registroProfissional' in incoming())
+        && !('areaAtuacao' in incoming())
+        && incoming().createdAt == request.time
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
+        && (
+          (
+            incoming().isVistoriador == existing().isVistoriador
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'nome', 'tipoPessoa', 'documento', 'updatedAt'
+            ])
+          )
+          ||
+          (
+            isVerifiedUser()
+            && existing().tipoPessoa == 'PF'
+            && existing().isVistoriador == false
+            && incoming().tipoPessoa == 'PF'
+            && incoming().isVistoriador == true
+            && 'registroProfissional' in incoming()
+            && incoming().registroProfissional is string
+            && incoming().registroProfissional.size() >= 1
+            && incoming().registroProfissional.size() <= 64
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'isVistoriador', 'registroProfissional', 'areaAtuacao', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if false;
+
+      // User files metadata (Firebase Storage tracking)
+      match /files/{fileId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(fileId) && existing().ownerId == request.auth.uid;
+        allow list: if isVerifiedOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(fileId)
+          && userExists(userId)
+          && isValidUserFile(incoming(), userId, fileId)
+          && incoming().uploadedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(fileId)
+          && userExists(userId)
+          && isValidUserFile(incoming(), userId, fileId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().storagePath == existing().storagePath
+          && incoming().uploadedAt == existing().uploadedAt
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'fileName', 'category'
+          ]);
+        allow delete: if isVerifiedOwner(userId) && isValidId(fileId) && existing().ownerId == request.auth.uid;
+      }
+
+      // User favorites
+      match /favorites/{propertyId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(propertyId);
+        allow list: if isVerifiedOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(propertyId)
+          && userExists(userId)
+          && isValidFavorite(incoming(), userId, propertyId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(propertyId);
+      }
+
+      // User proposals
+      match /proposals/{proposalId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(proposalId);
+        allow list: if isVerifiedOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(proposalId)
+          && userExists(userId)
+          && isValidProposal(incoming(), userId, proposalId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(proposalId);
+      }
+
+      // User operational workspace records
+      match /records/{recordId} {
+        allow get: if isVerifiedOwner(userId) && isValidId(recordId);
+        allow list: if isVerifiedOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(recordId)
+          && isValidWorkspaceRecord(incoming(), userId, recordId)
+          && userExists(userId)
+          && (incoming().kind != 'room' || userIsVistoriador(userId))
+          && (incoming().kind != 'inspection' || userIsVistoriador(userId) || incoming().payload.status != 'Homologada')
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(recordId)
+          && isValidWorkspaceRecord(incoming(), userId, recordId)
+          && userExists(userId)
+          && (!(incoming().kind in ['inspection', 'room']) || userIsVistoriador(userId))
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().kind == existing().kind
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['payload', 'updatedAt']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(recordId);
+      }
+    }
+
+    function isValidPropertyUpdate(data, prevData, propertyId) {
+      return data.ownerId == prevData.ownerId
+        && data.updatedAt == request.time
+        && (
+          (
+            prevData.ownerId == request.auth.uid
+            && isValidProperty(data, propertyId)
+            && (!('createdAt' in prevData) || data.createdAt == prevData.createdAt)
+            && data.diff(prevData).affectedKeys().hasOnly([
+              'status', 'activeContractId', 'title', 'category', 'purpose', 'price', 'iptu', 'condo', 'condoIncluded',
+              'location', 'neighborhood', 'city', 'state', 'bedrooms', 'bedroomsNote',
+              'bathrooms', 'bathroomsNote', 'area', 'areaNote', 'parking', 'parkingNote',
+              'photoCount', 'image', 'fotos', 'gallery', 'exclusive', 'guaranteeTag',
+              'highlightNote', 'features', 'description', 'furnished', 'updatedAt'
+            ])
+          )
+          ||
+          (
+            prevData.ownerId != request.auth.uid
+            && (!('status' in prevData) || prevData.status == 'disponivel')
+            && data.status in ['alugado', 'vendido']
+            && 'activeContractId' in data
+            && isValidId(data.activeContractId)
+            && data.diff(prevData).affectedKeys().hasOnly([
+              'status', 'activeContractId', 'updatedAt'
+            ])
+            && existsAfter(/databases/$(database)/documents/contratos/$(data.activeContractId))
+            && getAfter(/databases/$(database)/documents/contratos/$(data.activeContractId)).data.clienteId == request.auth.uid
+            && getAfter(/databases/$(database)/documents/contratos/$(data.activeContractId)).data.imovelId == propertyId
+          )
+        );
+    }
+
+    // Public catalog: imoveis (official)
+    match /imoveis/{imovelId} {
+      allow get: if isValidId(imovelId);
+      allow list: if true;
+      allow create: if isVerifiedUser()
+        && isValidId(imovelId)
+        && isValidProperty(incoming(), imovelId)
+        && incoming().ownerId == request.auth.uid
+        && 'status' in incoming()
+        && incoming().status == 'disponivel'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(imovelId)
+        && isValidPropertyUpdate(incoming(), existing(), imovelId);
+      allow delete: if isVerifiedUser()
+        && isValidId(imovelId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Rental and purchase contracts between clients and property owners
+    match /contratos/{contratoId} {
+      allow get: if isVerifiedUser()
+        && isValidId(contratoId)
+        && (existing().clienteId == request.auth.uid || existing().proprietarioId == request.auth.uid);
+      allow list: if isVerifiedUser()
+        && (resource.data.clienteId == request.auth.uid || resource.data.proprietarioId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(contratoId)
+        && isValidContrato(incoming(), contratoId)
+        && incoming().clienteId == request.auth.uid
+        && incoming().status == 'pendente'
+        && !('pagoEm' in incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          !exists(/databases/$(database)/documents/imoveis/$(incoming().imovelId))
+          || (
+            get(/databases/$(database)/documents/imoveis/$(incoming().imovelId)).data.ownerId == incoming().proprietarioId
+            && getAfter(/databases/$(database)/documents/imoveis/$(incoming().imovelId)).data.activeContractId == contratoId
+            && (
+              (incoming().tipo == 'compra' && getAfter(/databases/$(database)/documents/imoveis/$(incoming().imovelId)).data.status == 'vendido')
+              || (incoming().tipo == 'aluguel' && getAfter(/databases/$(database)/documents/imoveis/$(incoming().imovelId)).data.status == 'alugado')
+            )
+          )
+        );
+      allow update: if isVerifiedUser()
+        && isValidId(contratoId)
+        && isValidContrato(incoming(), contratoId)
+        && existing().clienteId == request.auth.uid
+        && existing().status == 'pendente'
+        && incoming().status == 'pago'
+        && 'pagoEm' in incoming()
+        && incoming().pagoEm == request.time
+        && incoming().updatedAt == request.time
+        && incoming().id == existing().id
+        && incoming().imovelId == existing().imovelId
+        && incoming().imovelTitulo == existing().imovelTitulo
+        && incoming().proprietarioId == existing().proprietarioId
+        && incoming().clienteId == existing().clienteId
+        && incoming().clienteNome == existing().clienteNome
+        && incoming().tipo == existing().tipo
+        && incoming().valor == existing().valor
+        && incoming().vencimento == existing().vencimento
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'pagoEm', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    // Maintenance tickets with Storage photo URLs
+    match /manutencoes/{manutencaoId} {
+      allow get: if isVerifiedUser()
+        && isValidId(manutencaoId)
+        && (
+          existing().ownerId == request.auth.uid
+          || ('clienteId' in existing() && existing().clienteId == request.auth.uid)
+          || ('proprietarioId' in existing() && existing().proprietarioId == request.auth.uid)
+        );
+      allow list: if isVerifiedUser()
+        && (
+          resource.data.ownerId == request.auth.uid
+          || resource.data.clienteId == request.auth.uid
+          || resource.data.proprietarioId == request.auth.uid
+        );
+      allow create: if isVerifiedUser()
+        && isValidId(manutencaoId)
+        && isValidManutencao(incoming(), manutencaoId)
+        && incoming().ownerId == request.auth.uid
+        && (!('clienteId' in incoming()) || incoming().clienteId == request.auth.uid)
+        && incoming().status in ['aberto', 'Aberto', 'Em Andamento']
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(manutencaoId)
+        && isValidManutencao(incoming(), manutencaoId)
+        && (
+          existing().ownerId == request.auth.uid
+          || ('clienteId' in existing() && existing().clienteId == request.auth.uid)
+          || ('proprietarioId' in existing() && existing().proprietarioId == request.auth.uid)
+        )
+        && existing().status != 'Concluído'
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'messages', 'fotos', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(manutencaoId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // Direct messages between interested users (PF/PJ) and property owners
+    match /mensagens/{mensagemId} {
+      allow get: if isVerifiedUser()
+        && isValidId(mensagemId)
+        && (existing().donoId == request.auth.uid || existing().interessadoId == request.auth.uid);
+      allow list: if isVerifiedUser()
+        && (resource.data.donoId == request.auth.uid || resource.data.interessadoId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(mensagemId)
+        && isValidMensagem(incoming(), mensagemId)
+        && userExists(request.auth.uid)
+        && incoming().remetenteId == request.auth.uid
+        && incoming().lida == false
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(mensagemId)
+        && isValidMensagem(incoming(), mensagemId)
+        && (existing().donoId == request.auth.uid || existing().interessadoId == request.auth.uid)
+        && existing().remetenteId != request.auth.uid
+        && incoming().id == existing().id
+        && incoming().imovelId == existing().imovelId
+        && incoming().imovelTitulo == existing().imovelTitulo
+        && incoming().donoId == existing().donoId
+        && incoming().interessadoId == existing().interessadoId
+        && incoming().interessadoNome == existing().interessadoNome
+        && incoming().remetenteId == existing().remetenteId
+        && incoming().texto == existing().texto
+        && incoming().createdAt == existing().createdAt
+        && incoming().lida == true
+        && incoming().diff(existing()).affectedKeys().hasOnly(['lida']);
+      allow delete: if false;
+    }
+
+    // Public property catalog (legacy)
+    match /properties/{propertyId} {
+      allow get: if isValidId(propertyId);
+      allow list: if true;
+      allow create: if isVerifiedUser()
+        && isValidId(propertyId)
+        && isValidProperty(incoming(), propertyId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(propertyId)
+        && isValidProperty(incoming(), propertyId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'title', 'category', 'purpose', 'price', 'iptu', 'condo', 'condoIncluded',
+          'location', 'neighborhood', 'city', 'state', 'bedrooms', 'bedroomsNote',
+          'bathrooms', 'bathroomsNote', 'area', 'areaNote', 'parking', 'parkingNote',
+          'photoCount', 'image', 'fotos', 'gallery', 'exclusive', 'guaranteeTag',
+          'highlightNote', 'features', 'description', 'furnished', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser()
+        && isValidId(propertyId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

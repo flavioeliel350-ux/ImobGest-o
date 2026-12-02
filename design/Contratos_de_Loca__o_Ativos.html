@@ -1,0 +1,783 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#000e1d","surface-bright":"#f8f9fb","inverse-surface":"#2d3133","tertiary-container":"#012347","on-primary-fixed-variant":"#38485b","on-secondary-container":"#007054","on-secondary-fixed-variant":"#00513c","outline-variant":"#c4c6cd","secondary-fixed":"#8ef6ce","error-container":"#ffdad6","on-tertiary-fixed-variant":"#2d486d","surface":"#f8f9fb","primary-fixed-dim":"#b7c8df","surface-container":"#eceef0","on-secondary":"#ffffff","surface-container-lowest":"#ffffff","surface-variant":"#e0e3e5","primary-container":"#132435","inverse-on-surface":"#eff1f3","secondary-fixed-dim":"#72dab2","on-primary":"#ffffff","surface-dim":"#d8dadc","outline":"#74777d","primary-fixed":"#d3e4fb","on-error":"#ffffff","surface-container-highest":"#e0e3e5","tertiary":"#000d21","on-background":"#191c1e","on-surface-variant":"#44474c","tertiary-fixed-dim":"#adc8f5","on-surface":"#191c1e","surface-container-low":"#f2f4f6","tertiary-fixed":"#d5e3ff","error":"#ba1a1a","on-primary-fixed":"#0b1d2d","background":"#f8f9fb","secondary-container":"#8bf3cb","on-tertiary-fixed":"#001c3b","inverse-primary":"#b7c8df","on-tertiary":"#ffffff","on-primary-container":"#7b8ca0","on-tertiary-container":"#718bb5","secondary":"#006c50","on-secondary-fixed":"#002116","surface-container-high":"#e6e8ea","on-error-container":"#93000a","surface-tint":"#4f6073"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-sm":"0.5rem","space-lg":"1.5rem","space-xl":"2rem","space-md":"1rem","gutter":"1.5rem","margin-mobile":"1rem","margin":"2rem","gutter-mobile":"0.75rem","space-xs":"0.25rem"},fontFamily:{"headline-sm":["Plus Jakarta Sans"],"body-lg":["Inter"],"headline-xl":["Plus Jakarta Sans"],"label-sm":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"headline-md":["Plus Jakarta Sans"]},fontSize:{"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl":["36px",{"lineHeight":"44px","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-primary-container shadow-[0_1px_8px_rgba(0,0,0,0.12)]"><div class="h-16 w-full px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="imoveis" href="#"><div class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center"><span class="material-symbols-outlined text-on-secondary text-[20px]">apartment</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">ImobGestão</span><span class="font-label-sm text-label-sm text-on-primary-container tracking-wider uppercase mt-space-xs leading-none">Locação &amp; Gestão</span></div></a><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-tertiary-container text-on-primary font-bold rounded-lg"><a class="px-space-sm py-space-xs rounded-lg font-label-md text-label-md text-on-primary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="imoveis" href="#">Imóveis</a><a class="px-space-sm py-space-xs rounded-lg font-label-md text-label-md text-on-primary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="minhas-faturas" href="#">Minhas Faturas</a><a class="px-space-sm py-space-xs rounded-lg font-label-md text-label-md text-on-primary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="vistorias" href="#">Vistorias</a><a class="px-space-sm py-space-xs rounded-lg font-label-md text-label-md text-on-primary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="manutencao" href="#">Manutenção</a><a class="px-space-sm py-space-xs transition-colors bg-tertiary-container text-on-primary font-bold rounded-lg" data-path="contratos" href="#" aria-current="page">Contratos</a><a class="px-space-sm py-space-xs rounded-lg font-label-md text-label-md text-on-primary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="financeiro" href="#">Financeiro</a><a class="px-space-sm py-space-xs rounded-lg font-label-md text-label-md text-on-primary-container hover:bg-tertiary-container hover:text-on-primary transition-colors" data-path="painel-de-perfis" href="#">Painel de Perfis</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:flex items-center gap-space-xs bg-secondary text-on-secondary hover:bg-secondary-container hover:text-on-secondary-container px-space-md py-space-xs rounded-lg font-label-lg text-label-lg transition-colors shadow-sm" data-path="cadastrar-imovel" href="#"><span class="material-symbols-outlined text-[18px]">add_circle</span><span>Cadastrar Imóvel</span></a><button aria-label="Notificações" class="relative p-space-xs text-on-primary-container hover:text-on-primary hover:bg-tertiary-container rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary"></span></button><div class="h-6 w-px bg-outline/20 hidden md:block"></div><div class="hidden md:flex flex-col text-right"><span class="font-label-md text-label-md text-on-primary leading-tight">Gestor Operacional</span><span class="font-label-sm text-label-sm text-on-primary-container leading-none">Unidade Urbana</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><a class="p-space-xs text-on-primary-container hover:text-error hover:bg-tertiary-container rounded-lg transition-colors ml-space-xs" data-path="login" href="#" title="Sair do sistema"><span class="material-symbols-outlined text-[20px]">logout</span></a></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<div class="w-full px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span>Gestão Operacional</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-secondary font-semibold">Contratos Vigentes</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight mt-space-xs">Contratos de Locação Ativos</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs max-w-3xl">
+          Gestão e monitoramento de contratos vigentes, garantias locatícias, reajustes e vínculos com vistorias e financeiro.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<button class="flex items-center gap-space-xs bg-surface-container hover:bg-surface-variant text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>Exportar Relatório</span>
+</button>
+<button class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-md" onclick="openNewContractModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Novo Contrato de Locação</span>
+</button>
+</div>
+</div>
+<!-- KPIs Metric Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total de Contratos</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">48</span>
+<span class="font-label-md text-label-md text-on-surface-variant">vigentes</span>
+</div>
+<div class="flex items-center gap-space-xs text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+4 novos neste mês</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Vistorias Entrada</span>
+<div class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">46</span>
+<span class="font-label-md text-label-md text-on-surface-variant">homologadas</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>2 pendentes de laudo digital</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Taxa Inadimplência</span>
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-secondary font-bold">1.8%</span>
+<span class="font-label-md text-label-md text-secondary font-medium">• Saudável</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">shield</span>
+<span>Garantias 100% ativas</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Reajustes (60 dias)</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">event_repeat</span>
+</div>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">7</span>
+<span class="font-label-md text-label-md text-on-surface-variant">contratos</span>
+</div>
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span>Índice IGP-M / IPCA</span>
+</div>
+</div>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="flex-1 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full bg-surface-container-low text-primary pl-10 pr-4 py-space-sm rounded-lg font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-secondary/30 transition-all placeholder:text-outline" id="contractSearch" placeholder="Pesquisar por contrato (#CT-), inquilino, proprietário ou código #REF..." type="text">
+</div>
+<!-- Filter Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Garantia -->
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-sm py-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-space-xs">Garantia:</span>
+<select class="bg-transparent font-label-md text-label-md text-primary focus:outline-none cursor-pointer">
+<option value="all">Todas as Garantias</option>
+<option value="seguro">Seguro Fiança</option>
+<option value="caucao">Caução Locatícia</option>
+<option value="capitalizacao">Título Capitalização</option>
+<option value="sem_fiador">Sem Fiador / CredPago</option>
+</select>
+</div>
+<!-- Status Filter -->
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-sm py-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-space-xs">Status:</span>
+<select class="bg-transparent font-label-md text-label-md text-primary focus:outline-none cursor-pointer">
+<option value="all">Todos os Status</option>
+<option selected="" value="vigente">Vigente / Ativo</option>
+<option value="renovacao">Em Renovação</option>
+<option value="rescisao">Notificação de Rescisão</option>
+<option value="aguardando">Aguardando Vistoria</option>
+</select>
+</div>
+<!-- Vencimento -->
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-sm py-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-space-xs">Vencimento:</span>
+<select class="bg-transparent font-label-md text-label-md text-primary focus:outline-none cursor-pointer">
+<option value="any">Qualquer Período</option>
+<option value="30">Próximos 30 dias</option>
+<option value="60">Próximos 60 dias</option>
+<option value="2025">Ano 2025</option>
+<option value="2026">Ano 2026</option>
+</select>
+</div>
+<button class="p-space-sm text-outline hover:text-primary bg-surface-container-low rounded-lg transition-colors" title="Limpar Filtros" type="button">
+<span class="material-symbols-outlined text-[20px]">filter_list_off</span>
+</button>
+</div>
+</div>
+<!-- Main Table Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-md px-space-md">Contrato</th>
+<th class="py-space-md px-space-md">Imóvel Vinculado</th>
+<th class="py-space-md px-space-md">Inquilino (Locatário)</th>
+<th class="py-space-md px-space-md">Proprietário (Locador)</th>
+<th class="py-space-md px-space-md">Valor Total / Mês</th>
+<th class="py-space-md px-space-md">Vigência</th>
+<th class="py-space-md px-space-md">Vistoria</th>
+<th class="py-space-md px-space-md">Status</th>
+<th class="py-space-md px-space-md text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openContractDrawer('CT-2024-11')">
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">#CT-2024-11</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Seguro Fiança (Porto)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm min-w-[200px]">
+<img class="w-12 h-12 rounded-lg object-cover flex-shrink-0" data-alt="Modern high-end apartment building exterior with glass balconies and architectural night illumination, minimalist urban design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLTglxcdMozuWKCh-k0XQ7WgnL08Hc70Bdryp1NijYcOxaWtaNOD0m30_VKkR1pP9q3xZ8IYGgvItmPU5hzrH_gGu8injEIehS9cyW4Q8RggmbAkMV6KkcpftzqlKITR4cGFdHJH3YMZeHACpDyVUNYELatDQRDGGQw4v2NQqiG3rMLnfQcau9pZST_gN70Wo5BL1bhZn7Bashe5a0XY5o3QlmZM8YiPsWK-q6bVI">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-primary font-semibold truncate">Apto 142 • Ed. Horizonte</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Jardins, São Paulo - SP</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">#REF-8842</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-medium">Mariana Albuquerque Lima</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CPF: 342.***.***-18</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Roberto Da Cunha Ramos</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(11) 98452-3310</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">R$ 10.000,00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aluguel: 8.200 + Cond./IPTU</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">12/2024 a 12/2026</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">24 meses (restam 22m)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">task_alt</span>
+<span>#VST-2024-8842</span>
+</span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Vigente / Ativo
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right whitespace-nowrap" onclick="event.stopPropagation()">
+<div class="relative inline-block text-left">
+<button class="p-1 rounded-lg text-outline hover:text-primary hover:bg-surface-container transition-colors" onclick="toggleMenu('menu-row-1')" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-52 bg-surface-container-lowest rounded-lg shadow-xl py-1 z-30 text-left font-label-md text-label-md text-on-surface" id="menu-row-1">
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="openContractDrawer('CT-2024-11')">
+<span class="material-symbols-outlined text-[18px]">visibility</span> Ver Detalhes
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Gerar Termo Aditivo #CT-2024-11')">
+<span class="material-symbols-outlined text-[18px]">post_add</span> Gerar Termo Aditivo
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Agendar Vistoria de Saída')">
+<span class="material-symbols-outlined text-[18px]">event_available</span> Agendar Vistoria Saída
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Visualizar Faturas Vinculadas')">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span> Faturas Vinculadas
+                    </button>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openContractDrawer('CT-2023-84')">
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">#CT-2023-84</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Caução Bancária (3x)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm min-w-[200px]">
+<img class="w-12 h-12 rounded-lg object-cover flex-shrink-0" data-alt="Cozy residential loft interior with hardwood flooring, large exposed brick walls, and oversized sunlit windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWAEDAYynDnoVd8NoifI_utOAoVG89iQ1HnXiz7UmxQbgqWPrvicfGlAlDxLZi2KV2v3jT9V1UW9hVYEcWUf100Mui72YIeyaIl14Ti2H8EsTapreSxMVGlInLee6Ql77ScTUo3VUdJZylauJ0YKW-gr70rXyLnGq8RyEjXRnCCDMpQ3YqPn_mVwp1_K7n6AAdAnjndKcqqxUb_2_rOOLXMIuaPJKehYl3pq_kOqE">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-primary font-semibold truncate">Loft Urbano 304 • Studio Pinheiros</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Pinheiros, São Paulo - SP</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">#REF-7521</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-medium">Lucas Ferraz de Toledo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CPF: 119.***.***-04</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Beatriz Meirelles Prado</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(11) 97120-0089</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">R$ 5.400,00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aluguel: 4.500 + Taxas</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">03/2023 a 03/2025</span>
+<span class="font-body-sm text-body-sm text-error font-medium">Vence em 45 dias</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">task_alt</span>
+<span>#VST-2023-7521</span>
+</span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Em Renovação
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right whitespace-nowrap" onclick="event.stopPropagation()">
+<div class="relative inline-block text-left">
+<button class="p-1 rounded-lg text-outline hover:text-primary hover:bg-surface-container transition-colors" onclick="toggleMenu('menu-row-2')" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-52 bg-surface-container-lowest rounded-lg shadow-xl py-1 z-30 text-left font-label-md text-label-md text-on-surface" id="menu-row-2">
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="openContractDrawer('CT-2023-84')">
+<span class="material-symbols-outlined text-[18px]">visibility</span> Ver Detalhes
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Gerar Aditivo de Renovação')">
+<span class="material-symbols-outlined text-[18px]">autorenew</span> Renovar Contrato
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Visualizar Faturas Vinculadas')">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span> Faturas Vinculadas
+                    </button>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openContractDrawer('CT-2024-03')">
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">#CT-2024-03</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">CredPago / Fiança Digital</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm min-w-[200px]">
+<img class="w-12 h-12 rounded-lg object-cover flex-shrink-0" data-alt="Modern corporate office interior with glass partitioning, ergonomic workstations, and sleek contemporary architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmJZlfHwOyg_wkTEhuL6qYuiGNbUR-Vi0n8KPbq16Vn5XUWI3fHr6oaFW0Dwg0zSMmGw4NlzCON8Xtl0oxYQDl0j-YRBrp_m0nPA13QlkWe_Ofk-AgeBuby9NQ5WrDfdhlrqAL3dd3xHq3AXwe-gYBY01yBUsWT-emeb4FkuWgfgQwJ9reH-P1cuejCv3LkRLD9kVqVbQjmsnTomzOqkXNJbdj7SE0mbzLiRrdxBc">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-primary font-semibold truncate">Conjunto Comercial 802 • Prime Tower</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Itaim Bibi, São Paulo - SP</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">#REF-9104</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-medium">Nexgen Soluções Digitais LTDA</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CNPJ: 41.239.882/0001-90</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Fundo Imobiliário Alpha Real</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(11) 3049-5500</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">R$ 18.500,00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Comercial • Reajuste IPCA</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">01/2024 a 01/2027</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">36 meses</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-secondary/10 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">task_alt</span>
+<span>#VST-2024-9104</span>
+</span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed/40 text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Vigente / Ativo
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right whitespace-nowrap" onclick="event.stopPropagation()">
+<div class="relative inline-block text-left">
+<button class="p-1 rounded-lg text-outline hover:text-primary hover:bg-surface-container transition-colors" onclick="toggleMenu('menu-row-3')" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-52 bg-surface-container-lowest rounded-lg shadow-xl py-1 z-30 text-left font-label-md text-label-md text-on-surface" id="menu-row-3">
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="openContractDrawer('CT-2024-03')">
+<span class="material-symbols-outlined text-[18px]">visibility</span> Ver Detalhes
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Gerar Termo Aditivo')">
+<span class="material-symbols-outlined text-[18px]">post_add</span> Gerar Termo Aditivo
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Visualizar Faturas Vinculadas')">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span> Faturas Vinculadas
+                    </button>
+</div>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors group cursor-pointer" onclick="openContractDrawer('CT-2024-29')">
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">#CT-2024-29</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Título de Capitalização</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm min-w-[200px]">
+<img class="w-12 h-12 rounded-lg object-cover flex-shrink-0" data-alt="Modern family townhouse with private landscaped front garden, double glass doors, and elegant stone driveway" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG3GtoBzQ2JOHMPsTDJ8iPDCm1jAAjOtwv2r3or0H6n19McYzderVzFSgpC9i8w5JgDTX1RbjRVDqcyz9dl2Ev8MznrS1OroHEDJJv4YiTO-DjLBVRol30oKJh_KgswbHNnfmISiVsV_ZY4JkiSD3Ex_3o2-MThebtvuHXE_WdRmvfjupU0N23R7-nNLFccKok48t_erCTLqEoFIahnyOrpNRD4Witc4Ws-gqXjkY">
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-primary font-semibold truncate">Casa em Condomínio • Villa Verde</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Granja Viana, Cotia - SP</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">#REF-6290</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-medium">Eduardo Silveira Gomes</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CPF: 228.***.***-67</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Fernanda C. Montenegro</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(11) 99876-1122</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">R$ 12.800,00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Aluguel: 10.500 + Cond.</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">06/2024 a 06/2026</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">24 meses</span>
+</div>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px] text-error">pending_actions</span>
+<span>Laudo Pendente</span>
+</span>
+</td>
+<td class="py-space-md px-space-md whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Aguardando Vistoria
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right whitespace-nowrap" onclick="event.stopPropagation()">
+<div class="relative inline-block text-left">
+<button class="p-1 rounded-lg text-outline hover:text-primary hover:bg-surface-container transition-colors" onclick="toggleMenu('menu-row-4')" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-52 bg-surface-container-lowest rounded-lg shadow-xl py-1 z-30 text-left font-label-md text-label-md text-on-surface" id="menu-row-4">
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="openContractDrawer('CT-2024-29')">
+<span class="material-symbols-outlined text-[18px]">visibility</span> Ver Detalhes
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2 text-secondary" onclick="alert('Homologar Vistoria Pendente')">
+<span class="material-symbols-outlined text-[18px]">fact_check</span> Homologar Vistoria
+                    </button>
+<button class="w-full px-3 py-2 hover:bg-surface-container flex items-center gap-2" onclick="alert('Visualizar Faturas')">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span> Faturas Vinculadas
+                    </button>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Status bar -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Exibindo <strong>4</strong> de <strong>48</strong> contratos registrados
+        </span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 bg-surface-container-lowest text-outline rounded font-label-md text-label-md cursor-not-allowed" disabled="">Anterior</button>
+<button class="px-space-sm py-1 bg-primary text-on-primary rounded font-label-md text-label-md">1</button>
+<button class="px-space-sm py-1 bg-surface-container-lowest hover:bg-surface-container text-primary rounded font-label-md text-label-md">2</button>
+<button class="px-space-sm py-1 bg-surface-container-lowest hover:bg-surface-container text-primary rounded font-label-md text-label-md">3</button>
+<button class="px-space-sm py-1 bg-surface-container-lowest hover:bg-surface-container text-primary rounded font-label-md text-label-md">Próxima</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Detail Slide-Over Drawer -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity" id="contractDrawerBackdrop" onclick="closeContractDrawer()"></div>
+<aside class="fixed top-0 right-0 h-full w-full max-w-xl bg-surface-container-lowest shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col" id="contractDrawer">
+<!-- Drawer Header -->
+<div class="h-16 px-space-lg bg-primary-container text-on-primary flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary">contract</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-primary leading-tight" id="drawerContractId">#CT-2024-11</span>
+<span class="font-label-sm text-label-sm text-on-primary-container">Visão Rápida e Vínculos</span>
+</div>
+</div>
+<button class="text-on-primary-container hover:text-on-primary p-space-xs rounded-lg transition-colors" onclick="closeContractDrawer()" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Drawer Content Scrollable -->
+<div class="flex-1 overflow-y-auto p-space-lg flex flex-col gap-space-lg">
+<!-- Primary Property Card in Drawer -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex gap-space-md items-start">
+<img class="w-20 h-20 rounded-lg object-cover flex-shrink-0" data-alt="Detail of luxury apartment interior with marble kitchen counter and floor-to-ceiling windows overlooking city skyline" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ5Dpnj3gi0ihn5LPUAZUZhZKS5W1PR4VHod21mf48I8hkBns1LB53CUl8GXXxfD0KT3cjU4UYdL3suqTR74O1FXzcqNwnyxf0Wi3deAJsAklb7gISEYmOTFx9mKSr5Eq4yn5qPYRM50KwxQprgqdah841_JDbeKhTdUvpKvtqP4iolugTSWzFZ6BhlyGWQqw5LZt_vSWJHFMHikY2n4RX8x4lrrf2GVu3s5lVBAw">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold">#REF-8842</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Edifício Horizonte • Apto 142</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Alameda dos Buritis, 450 - Jardins, São Paulo</span>
+<div class="flex items-center gap-3 mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">bed</span> 3 quartos</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">bathtub</span> 2 banh.</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">square_foot</span> 145m²</span>
+</div>
+</div>
+</div>
+<!-- Parties Involved (Partes) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Locatário (Inquilino)</span>
+<span class="font-label-md text-label-md text-primary font-bold">Mariana Albuquerque Lima</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CPF: 342.981.440-18</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">mariana.lima@exemplo.com.br</span>
+</div>
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Locador (Proprietário)</span>
+<span class="font-label-md text-label-md text-primary font-bold">Roberto Da Cunha Ramos</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CPF: 089.144.920-55</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">roberto.ramos@exemplo.com.br</span>
+</div>
+</div>
+<!-- Financial & Contract Terms Details -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Composição Financeira &amp; Garantia</span>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm divide-y divide-surface-container">
+<div class="flex justify-between py-1">
+<span class="font-body-md text-body-md text-on-surface-variant">Aluguel Líquido</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">R$ 8.200,00</span>
+</div>
+<div class="flex justify-between py-1">
+<span class="font-body-md text-body-md text-on-surface-variant">Taxa Condominial Ordinária</span>
+<span class="font-label-md text-label-md text-on-surface">R$ 1.450,00</span>
+</div>
+<div class="flex justify-between py-1">
+<span class="font-body-md text-body-md text-on-surface-variant">Parcela IPTU Mensal</span>
+<span class="font-label-md text-label-md text-on-surface">R$ 350,00</span>
+</div>
+<div class="flex justify-between pt-2">
+<span class="font-label-lg text-label-lg text-primary font-bold">Total Mensal Cobrado</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">R$ 10.000,00</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm mt-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Modalidade de Garantia</span>
+<span class="font-label-md text-label-md text-primary font-semibold">Seguro Fiança Locatícia</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Apólice #PF-994820 (Porto)</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Índice de Reajuste</span>
+<span class="font-label-md text-label-md text-primary font-semibold">IPCA Anual</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Próximo: Dezembro/2025</span>
+</div>
+</div>
+</div>
+<!-- Linked Inspection Badge Card -->
+<div class="bg-secondary/5 p-space-md rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">assignment_turned_in</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-semibold">Vistoria de Entrada Vinculada</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Laudo com 42 fotos homologado em 08/12/2024</span>
+</div>
+</div>
+<a class="px-space-sm py-1 bg-surface-container-lowest text-secondary hover:bg-secondary hover:text-on-secondary rounded font-label-sm text-label-sm font-semibold transition-colors shadow-sm" href="#">
+          Ver Laudo
+        </a>
+</div>
+<!-- Linked Invoices List -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">Faturas Recentes</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Histórico Completo (12)</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-medium">Ref. Janeiro/2025</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vencimento: 10/01/2025</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-secondary font-bold">R$ 10.000,00</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Pago em 08/01</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[20px]">schedule</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-primary font-medium">Ref. Fevereiro/2025</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vencimento: 10/02/2025</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary font-bold">R$ 10.000,00</span>
+<span class="block font-label-sm text-label-sm text-secondary font-semibold">Boleto Emitido</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-md bg-surface-container-low flex items-center gap-space-sm flex-shrink-0">
+<button class="flex-1 bg-surface-container hover:bg-surface-variant text-primary py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" onclick="closeContractDrawer()" type="button">
+        Fechar
+      </button>
+<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary py-space-sm rounded-lg font-label-lg text-label-lg transition-colors flex items-center justify-center gap-1 shadow-md" onclick="alert('Abrindo edição completa de contrato')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_document</span>
+<span>Editar Contrato</span>
+</button>
+</div>
+</aside>
+<!-- Modal: Novo Contrato de Locação -->
+<div class="fixed inset-0 z-50 hidden overflow-y-auto bg-primary/50 backdrop-blur-sm flex items-center justify-center p-4" id="newContractModal">
+<div class="bg-surface-container-lowest w-full max-w-3xl rounded-xl shadow-2xl overflow-hidden flex flex-col my-8">
+<!-- Modal Header -->
+<div class="px-space-lg py-space-md bg-primary-container text-on-primary flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">post_add</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-primary">Novo Contrato de Locação</h2>
+<p class="font-body-sm text-body-sm text-on-primary-container">Cadastro operacional com amarração a vistoria e garantia</p>
+</div>
+</div>
+<button class="text-on-primary-container hover:text-on-primary p-1 rounded-lg" onclick="closeNewContractModal()" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Modal Body (Form Steps) -->
+<form class="p-space-lg flex flex-col gap-space-md" onsubmit="event.preventDefault(); alert('Contrato criado com sucesso!'); closeNewContractModal();">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Imóvel Ref -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Imóvel Disponível</label>
+<select class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30" required="">
+<option value="">Selecione o imóvel para locação...</option>
+<option value="ref8842">#REF-8842 - Apto 142 Ed. Horizonte (Jardins)</option>
+<option value="ref7521">#REF-7521 - Loft 304 Studio Pinheiros</option>
+<option value="ref9104">#REF-9104 - Conjunto Comercial Prime Tower</option>
+<option value="ref6290">#REF-6290 - Casa Condomínio Villa Verde</option>
+</select>
+</div>
+<!-- Locatário -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Locatário / Inquilino</label>
+<input class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30 placeholder:text-outline" placeholder="Nome ou CPF do inquilino cadastrado" required="" type="text">
+</div>
+<!-- Vigência Início -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Início da Vigência</label>
+<input class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30" required="" type="date">
+</div>
+<!-- Vigência Término -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Término da Vigência (Prazo)</label>
+<input class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30" required="" type="date">
+</div>
+<!-- Valor Aluguel -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Valor do Aluguel (R$)</label>
+<input class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30 placeholder:text-outline" placeholder="Ex: 5.500,00" required="" type="text">
+</div>
+<!-- Taxas Adicionais -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Taxas (Condomínio + IPTU aprox.)</label>
+<input class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30 placeholder:text-outline" placeholder="Ex: 1.200,00" type="text">
+</div>
+<!-- Garantia Locatícia -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Garantia Locatícia</label>
+<select class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30" required="">
+<option value="seguro">Seguro Fiança (Porto / Too Seguros)</option>
+<option value="credpago">Fiança Digital (CredPago / Velo)</option>
+<option value="caucao">Caução Financeira em Conta Vinculada</option>
+<option value="capitalizacao">Título de Capitalização</option>
+<option value="fiador">Fiador Tradicional com Matrícula</option>
+</select>
+</div>
+<!-- Vistoria de Entrada -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-primary font-semibold">Vistoria de Entrada Vinculada</label>
+<select class="bg-surface-container-low text-primary p-space-sm rounded-lg font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30">
+<option value="">Vincular laudo homologado agora...</option>
+<option value="vst-8842">#VST-2024-8842 (Aprovada com Fotos)</option>
+<option value="vst-pendente">Agendar vistoria técnica pré-entrega de chaves</option>
+</select>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex items-center justify-between text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">info</span>
+<span>A minuta gerada será enviada automaticamente para assinatura eletrônica via DocuSign/Clicksign.</span>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-surface-container text-primary hover:bg-surface-variant transition-colors" onclick="closeNewContractModal()" type="button">
+            Cancelar
+          </button>
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg bg-secondary text-on-secondary hover:bg-on-secondary-container transition-colors shadow-md" type="submit">
+            Gerar Contrato de Locação
+          </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Behaviors -->
+<script>
+  function toggleMenu(menuId) {
+    const allMenus = document.querySelectorAll('[id^="menu-row-"]');
+    allMenus.forEach(m => {
+      if (m.id !== menuId) m.classList.add('hidden');
+    });
+    const target = document.getElementById(menuId);
+    if (target) {
+      target.classList.toggle('hidden');
+    }
+  }
+
+  // Close menus when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('[id^="menu-row-"]') && !e.target.closest('button[onclick^="toggleMenu"]')) {
+      const allMenus = document.querySelectorAll('[id^="menu-row-"]');
+      allMenus.forEach(m => m.classList.add('hidden'));
+    }
+  });
+
+  function openContractDrawer(contractId) {
+    const drawer = document.getElementById('contractDrawer');
+    const backdrop = document.getElementById('contractDrawerBackdrop');
+    const idEl = document.getElementById('drawerContractId');
+    if (idEl) idEl.textContent = '#' + contractId;
+    
+    backdrop.classList.remove('hidden');
+    setTimeout(() => {
+      drawer.classList.remove('translate-x-full');
+    }, 10);
+  }
+
+  function closeContractDrawer() {
+    const drawer = document.getElementById('contractDrawer');
+    const backdrop = document.getElementById('contractDrawerBackdrop');
+    drawer.classList.add('translate-x-full');
+    setTimeout(() => {
+      backdrop.classList.add('hidden');
+    }, 300);
+  }
+
+  function openNewContractModal() {
+    const modal = document.getElementById('newContractModal');
+    modal.classList.remove('hidden');
+  }
+
+  function closeNewContractModal() {
+    const modal = document.getElementById('newContractModal');
+    modal.classList.add('hidden');
+  }
+
+  // Quick client side search filter simulation
+  const searchInput = document.getElementById('contractSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      const q = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('tbody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        if (text.includes(q)) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  }
+</script></main><footer class="w-full bg-surface-container-lowest border-t-0 shadow-[0_-1px_6px_rgba(0,0,0,0.03)]"><div class="w-full px-margin py-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-primary">ImobGestão</span><span class="font-body-sm text-body-sm text-on-surface-variant">Plataforma Integrada de Locação e Administração de Imóveis Urbanos</span></div><div class="flex items-center gap-space-lg"><span class="font-label-sm text-label-sm text-on-surface-variant">© 2025 ImobGestão Tecnologia Imobiliária. Todos os direitos reservados.</span><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacidade</a><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Suporte</a></div></div></footer></body></html>

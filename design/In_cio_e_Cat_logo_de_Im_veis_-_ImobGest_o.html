@@ -1,0 +1,925 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-fixed-variant":"#00513c","inverse-on-surface":"#eff1f3","secondary-container":"#8bf3cb","surface-bright":"#f8f9fb","primary-fixed":"#d3e4fb","inverse-surface":"#2d3133","on-primary-fixed-variant":"#38485b","background":"#f8f9fb","surface-container-low":"#f2f4f6","on-error-container":"#93000a","primary-container":"#132435","outline-variant":"#c4c6cd","inverse-primary":"#b7c8df","surface-dim":"#d8dadc","surface-container-high":"#e6e8ea","on-tertiary-fixed-variant":"#2d486d","tertiary-container":"#012347","on-surface":"#191c1e","on-tertiary-container":"#718bb5","primary-fixed-dim":"#b7c8df","tertiary":"#000d21","primary":"#000e1d","surface-container-highest":"#e0e3e5","on-primary":"#ffffff","surface":"#f8f9fb","tertiary-fixed":"#d5e3ff","secondary":"#006c50","secondary-fixed":"#8ef6ce","on-secondary-fixed":"#002116","surface-variant":"#e0e3e5","on-tertiary-fixed":"#001c3b","on-error":"#ffffff","error":"#ba1a1a","on-surface-variant":"#44474c","on-primary-fixed":"#0b1d2d","surface-tint":"#4f6073","on-primary-container":"#7b8ca0","on-background":"#191c1e","on-tertiary":"#ffffff","outline":"#74777d","secondary-fixed-dim":"#72dab2","tertiary-fixed-dim":"#adc8f5","on-secondary-container":"#007054","error-container":"#ffdad6","on-secondary":"#ffffff","surface-container":"#eceef0","surface-container-lowest":"#ffffff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.5rem","space-xl":"2rem","space-md":"1rem","space-lg":"1.5rem","gutter-mobile":"0.75rem","gutter":"1.5rem","margin":"2rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"],"body-lg":["Inter"],"body-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-md":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Inter"],"label-lg":["Inter"],"headline-md":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-lg-mobile":["22px",{"lineHeight":"30px","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased" data-mode="connect"><header class="fixed top-0 left-0 right-0 z-50 bg-primary-container text-on-primary shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="h-16 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="ImobGestao Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBDhRS-HvKNfDdxpeLbLCLb97hK7kmehDeIvrLZVnIeD_FMfsIxEV4Yb1QvYwwj-cO_Lz2jYvxMmlTwHh_JWHIgOApCQ3aV7AeCkFd1xqxQhwU2aZh5qCuzzgZJIuGRjcVztEFEyH05UsyJK0VMQm4x_AiTgw85NHzqsqA_i5xUnFKyYUjVqvbHhtaYzaU5Uq1xJ16V8tbVG-uTntJF63l_5MPTtCLjggGMQXaClpPQYg"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight leading-none">ImobGestão</span><span class="font-label-sm text-label-sm text-on-primary-container tracking-wider uppercase">Locação &amp; Gestão</span></div></div></div><nav class="hidden xl:flex items-center gap-space-sm" data-active-classes="text-on-primary bg-primary rounded-lg font-label-lg"><a class="px-space-md py-space-xs transition-all text-on-primary bg-primary rounded-lg font-label-lg" href="#catalogo-imoveis">Imóveis</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="{{DATA:SCREEN:SCREEN_14}}">Minhas Faturas</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="{{DATA:SCREEN:SCREEN_29}}">Vistorias</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="{{DATA:SCREEN:SCREEN_7}}">Manutenção</a><a class="px-space-md py-space-xs font-label-md text-label-md text-on-primary-container hover:text-on-primary hover:bg-primary transition-all rounded-lg" href="{{DATA:SCREEN:SCREEN_18}}">Cadastrar Imóvel</a></nav><div class="flex items-center gap-space-md"><button aria-label="Notificações e Chamados" class="relative p-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-fixed"></span></button><div class="h-5 w-[1px] bg-primary"></div><a href="{{DATA:SCREEN:SCREEN_24}}" class="flex items-center gap-space-sm hover:opacity-90 transition-opacity" title="Acessar Perfil / Login"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-sm text-label-sm text-on-primary leading-tight">Gestor Operacional</span><span class="font-body-sm text-body-sm text-on-primary-container leading-tight">gestor@imobgestao.com</span></div></a><a href="{{DATA:SCREEN:SCREEN_24}}" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg text-on-primary-container hover:text-on-primary hover:bg-primary transition-all font-label-sm text-label-sm" aria-label="Sair do Sistema"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden lg:inline">Sair</span></a></div></div></header><div><main class="w-full min-h-screen pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- 1. Hero & Value Proposition (Introdução do Site e Busca Integrada) -->
+<section class="w-full bg-gradient-to-b from-primary-container via-primary-container to-primary text-on-primary px-gutter pt-12 pb-20 relative overflow-hidden">
+<div class="absolute -right-24 -top-24 w-96 h-96 bg-secondary/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-20 w-80 h-80 bg-secondary-fixed/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xl relative z-10">
+<div class="flex flex-col items-center text-center gap-space-md max-w-4xl mx-auto">
+<div class="inline-flex items-center gap-2 px-space-md py-1.5 rounded-full bg-secondary/20 text-secondary-fixed border border-secondary/30 font-label-sm text-label-sm uppercase tracking-wider backdrop-blur-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Plataforma Imobiliária 100% Digital e Integrada</span>
+</div>
+<h1 class="font-headline-xl text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-primary tracking-tight leading-tight">
+        Encontre, Alugue e Gerencie seu Imóvel sem Burocracia
+      </h1>
+<p class="font-body-lg text-body-lg text-primary-fixed max-w-3xl leading-relaxed">
+        Contratos digitais com validade jurídica, vistorias com laudo pericial detalhado, opção de aluguel sem fiador e gestão automatizada de faturas e chamados de manutenção.
+      </p>
+<!-- Trust Badges & Key Metrics Ticker -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full pt-2">
+<div class="bg-surface-container-lowest/10 backdrop-blur-md border border-white/10 rounded-xl p-3 flex items-center gap-3 text-left">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center shrink-0 text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">apartment</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-white">+12.000</div>
+<div class="text-[11px] text-primary-fixed leading-tight">Imóveis Ativos</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/10 backdrop-blur-md border border-white/10 rounded-xl p-3 flex items-center gap-3 text-left">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center shrink-0 text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-white">98%</div>
+<div class="text-[11px] text-primary-fixed leading-tight">Aprovação em Vistorias</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/10 backdrop-blur-md border border-white/10 rounded-xl p-3 flex items-center gap-3 text-left">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center shrink-0 text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">draw</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-white">100% Digital</div>
+<div class="text-[11px] text-primary-fixed leading-tight">Contratos pelo Celular</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest/10 backdrop-blur-md border border-white/10 rounded-xl p-3 flex items-center gap-3 text-left">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center shrink-0 text-secondary-fixed">
+<span class="material-symbols-outlined text-[22px]">support_agent</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-white">24/7</div>
+<div class="text-[11px] text-primary-fixed leading-tight">Suporte e Manutenção</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Barra de Busca e Filtros Integrada no Hero -->
+<div class="bg-surface-container-lowest text-on-surface rounded-2xl shadow-2xl p-space-md lg:p-space-lg border border-surface-container-high flex flex-col gap-space-md">
+<!-- Abas de Finalidade -->
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-sm flex-wrap gap-2">
+<div class="flex items-center gap-1.5 p-1 bg-surface-container-low rounded-xl">
+<button class="px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all" type="button">
+            Alugar
+          </button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+            Comprar
+          </button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" type="button">
+            Temporada
+          </button>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified</span>
+<span class="font-label-sm text-label-sm">Todos os imóveis com laudo de vistoria recente</span>
+</div>
+</div>
+<!-- Linha 1 de Filtros: Busca Textual + Tipo + Faixa de Preço -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-md items-center">
+<!-- Campo de busca textual -->
+<div class="md:col-span-5 relative">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Localização ou Código</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3 pointer-events-none text-[20px]">location_on</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-low border border-surface-container-highest rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-secondary/40 focus:bg-surface-container-lowest transition-all" placeholder="Ex: Chupa Cabra, Salvador, Itaim Bibi, #REF-8842..." type="text" value="Chupa Cabra, Bahia">
+</div>
+</div>
+<!-- Tipo de Imóvel -->
+<div class="md:col-span-3">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Tipo de Imóvel</label>
+<div class="relative">
+<select class="w-full pl-3 pr-8 py-2.5 bg-surface-container-low border border-surface-container-highest rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/40 appearance-none">
+<option value="todos">Todos os tipos</option>
+<option selected="" value="casa">Casa Residencial</option>
+<option value="apartamento">Apartamento</option>
+<option value="cobertura">Cobertura Duplex</option>
+<option value="comercial">Sala Comercial</option>
+</select>
+<span class="material-symbols-outlined text-outline absolute right-3 top-3 pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Faixa de Preço Min - Max -->
+<div class="md:col-span-4">
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Faixa de Preço / Aluguel</label>
+<div class="grid grid-cols-2 gap-2">
+<div class="relative flex items-center">
+<span class="text-body-sm text-outline absolute left-2.5 font-label-sm">R$</span>
+<input class="w-full pl-8 pr-2 py-2.5 bg-surface-container-low border border-surface-container-highest rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/40" placeholder="Mínimo" type="text" value="1.500">
+</div>
+<div class="relative flex items-center">
+<span class="text-body-sm text-outline absolute left-2.5 font-label-sm">R$</span>
+<input class="w-full pl-8 pr-2 py-2.5 bg-surface-container-low border border-surface-container-highest rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/40" placeholder="Máximo" type="text" value="15.000">
+</div>
+</div>
+</div>
+</div>
+<!-- Linha 2 de Filtros: Quartos + Vagas + Botões de Ação -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md pt-space-xs border-t border-surface-container-high">
+<div class="flex flex-wrap items-center gap-space-lg">
+<!-- Quartos -->
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Quartos:</span>
+<div class="inline-flex rounded-lg bg-surface-container-low p-0.5 border border-surface-container-highest">
+<button class="px-2.5 py-1 text-label-sm rounded-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">Todos</button>
+<button class="px-2.5 py-1 text-label-sm rounded-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">1+</button>
+<button class="px-2.5 py-1 text-label-sm rounded-md bg-secondary text-on-secondary font-semibold shadow-sm" type="button">2+</button>
+<button class="px-2.5 py-1 text-label-sm rounded-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">3+</button>
+<button class="px-2.5 py-1 text-label-sm rounded-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">4+</button>
+</div>
+</div>
+<!-- Vagas -->
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Vagas:</span>
+<div class="inline-flex rounded-lg bg-surface-container-low p-0.5 border border-surface-container-highest">
+<button class="px-2.5 py-1 text-label-sm rounded-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">Qualquer</button>
+<button class="px-2.5 py-1 text-label-sm rounded-md bg-surface-container-highest text-primary font-semibold" type="button">1+</button>
+<button class="px-2.5 py-1 text-label-sm rounded-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">2+</button>
+<button class="px-2.5 py-1 text-label-sm rounded-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">3+</button>
+</div>
+</div>
+</div>
+<!-- Botões de Ação Principal -->
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2.5 rounded-xl border border-outline-variant hover:bg-surface-container-low text-primary font-label-md text-label-md flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Filtros Avançados</span>
+</button>
+<button class="px-space-lg py-2.5 rounded-xl bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-lg text-label-lg flex items-center gap-2 shadow-md transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span>Buscar Imóveis</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Diferenciais & Como Funciona (Interactive Value Pillars) -->
+<section class="w-full px-margin py-16 bg-surface-container-lowest border-b border-surface-container-high">
+<div class="max-w-7xl mx-auto flex flex-col gap-10">
+<div class="text-center max-w-2xl mx-auto flex flex-col gap-2">
+<span class="text-secondary font-label-sm uppercase tracking-wider font-semibold">Por que escolher a ImobGestão</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">A experiência mais segura e moderna do mercado imobiliário</h2>
+<p class="text-body-md text-on-surface-variant">Conectamos proprietários e inquilinos através de tecnologia de ponta com respaldo operacional especializado.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-low p-6 rounded-2xl border border-surface-container-high hover:border-secondary/40 hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">fact_check</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Vistoria Digital Certificada</h3>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+            Laudo fotográfico minucioso antes da mudança com assinatura biométrica, garantindo total transparência para ambas as partes.
+          </p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-2xl border border-surface-container-high hover:border-secondary/40 hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">task_alt</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Aluguel Sem Fiador</h3>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+            Análise de crédito automatizada em menos de 10 minutos. Esqueça fiadores tradicionais ou cauções exorbitantes.
+          </p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-2xl border border-surface-container-high hover:border-secondary/40 hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">receipt_long</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Gestão de Faturas &amp; Reparos</h3>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+            Boletos e PIX em um só lugar, extratos para proprietários e abertura direta de chamados de manutenção pelo portal.
+          </p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-low p-6 rounded-2xl border border-surface-container-high hover:border-secondary/40 hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">phonelink_lock</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-sm text-headline-sm font-semibold text-primary">Contrato 100% Digital</h3>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+            Assinatura eletrônica com validade jurídica pelo smartphone. Sem deslocamentos ou filas de cartório desnecessárias.
+          </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Barra de Resultados, Filtros Ativos & Ordenação -->
+<section class="w-full px-margin py-space-md bg-surface-container-low border-b border-surface-container-high">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-space-md">
+<!-- Contador e Tags de Filtros Ativos -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-2 pr-space-sm border-r border-surface-container-highest">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">24 imóveis encontrados</span>
+<span class="text-body-sm text-on-surface-variant font-normal">para locação</span>
+</div>
+<!-- Filtros Ativos -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary text-label-sm font-label-sm border border-surface-container-high">
+          Aluguel
+          <button class="hover:text-error" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary text-label-sm font-label-sm border border-surface-container-high">
+          Salvador &amp; Região
+          <button class="hover:text-error" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary text-label-sm font-label-sm border border-surface-container-high">
+          2+ Quartos
+          <button class="hover:text-error" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<button class="text-secondary hover:underline font-label-sm text-label-sm ml-1" type="button">
+          Limpar Filtros
+        </button>
+</div>
+</div>
+<!-- Ordenação & Alternador de Visualização -->
+<div class="flex items-center gap-space-md self-end md:self-auto">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Ordenar:</span>
+<select class="px-3 py-1.5 bg-surface-container-lowest border border-surface-container-highest rounded-lg font-label-md text-label-md text-on-surface focus:outline-none focus:ring-1 focus:ring-secondary">
+<option selected="">Mais recentes</option>
+<option>Menor preço</option>
+<option>Maior preço</option>
+<option>Mais visualizados</option>
+</select>
+</div>
+<!-- View Switcher -->
+<div class="inline-flex rounded-lg bg-surface-container p-0.5 border border-surface-container-highest">
+<button class="p-1.5 rounded bg-surface-container-lowest text-primary shadow-sm" title="Visualização em Grade" type="button">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors" title="Visualização em Lista" type="button">
+<span class="material-symbols-outlined text-[18px]">view_list</span>
+</button>
+<button class="p-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors" title="Visualização no Mapa" type="button">
+<span class="material-symbols-outlined text-[18px]">map</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Catálogo de Imóveis em Destaque (Featured Listings & Interactive Catalog) -->
+<section class="w-full px-margin py-space-xl bg-surface" id="catalogo-imoveis">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+<!-- Header de Categoria com Pills -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-surface-container-high pb-4">
+<div>
+<span class="text-secondary font-label-sm uppercase tracking-wider font-semibold">Oportunidades em Destaque</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">Imóveis Selecionados para Você</h2>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pb-1">
+<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm shrink-0">Todos</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors shrink-0">Casas</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors shrink-0">Apartamentos</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors shrink-0">Coberturas</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors shrink-0">Comercial</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- CARD 1: Destaque Principal (Casa Moderna - Conectado a SCREEN_10 #REF-8842) -->
+<div class="group bg-surface-container-lowest rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden border border-secondary/30 relative">
+<div class="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+            Disponível
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed">star</span>
+            Exclusivo
+          </span>
+</div>
+<button class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur hover:bg-surface-container-lowest text-on-surface hover:text-error transition-colors flex items-center justify-center shadow" title="Salvar Favorito" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<!-- Media Cover Carousel Simulator -->
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img alt="Casa Moderna com Ambientes Integrados" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCInUcnEdgYjTv-o7kz0G2JaY8ilXbW9qfGx_cbmydS2_RtnfRRHYPN2n7WnUBHYWrF9hPMNoau-S7EHR-s75MGpxrSXEsHizwIuemfK-c8rJDkyLIwrjKZ_ovM3YwGbRbkWSHBXEQCSkhAGgDGjY1eWBmXk3KAA0ZRTfnD_JtZgY67K2tJkudWluGuEWBg8qY-Bi5a3V-_t6GUf8jduLB5fIZZfVgKqVxQdyDj6aXi">
+<div class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm">
+            #REF-8842
+          </div>
+<div class="absolute bottom-2 right-2 bg-primary-container/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">photo_library</span> 22 fotos
+          </div>
+</div>
+<!-- Card Content Body -->
+<div class="p-space-lg flex flex-col justify-between flex-1 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">R$ 10.000,00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/mês</span>
+</div>
+<span class="text-[11px] font-label-sm text-secondary bg-secondary-fixed/30 px-2 py-0.5 rounded">Sem Fiador</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span>IPTU: R$ 420/mês</span>
+<span>•</span>
+<span class="text-secondary font-medium">Cond.: Incluso</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mt-1 font-bold">
+              Casa Moderna com Ambientes Integrados
+            </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0">location_on</span>
+<span class="truncate">Bairro Residencial Chupa Cabra • Bahia, BA</span>
+</div>
+</div>
+<!-- Specs Strip with Icons -->
+<div class="grid grid-cols-4 gap-1 py-2 px-2 bg-surface-container-low rounded-xl text-center border border-surface-container-high">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">bed</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">3 Quartos</span>
+<span class="text-[10px] text-on-surface-variant">1 suíte</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">shower</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">2 Banh.</span>
+<span class="text-[10px] text-on-surface-variant">Mármore</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">square_foot</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">120 m²</span>
+<span class="text-[10px] text-on-surface-variant">Útil</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">directions_car</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">2 Vagas</span>
+<span class="text-[10px] text-on-surface-variant">Cobertas</span>
+</div>
+</div>
+<!-- Tags Cluster -->
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">solar_power</span> Energia Solar
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">outdoor_grill</span> Área Gourmet
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">pets</span> Pet Friendly
+            </span>
+</div>
+<!-- Bottom Action Buttons -->
+<div class="pt-space-xs border-t border-surface-container-high grid grid-cols-2 gap-space-xs"><a class="py-2.5 px-space-xs rounded-xl bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md text-center transition-colors shadow-sm flex items-center justify-center gap-1" href="{{DATA:SCREEN:SCREEN_33}}"><span>Ver Detalhes</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="py-2.5 px-space-xs rounded-xl bg-secondary/10 hover:bg-secondary text-secondary hover:text-on-secondary text-label-md font-label-md text-center transition-colors flex items-center justify-center gap-1 font-semibold" href="{{DATA:SCREEN:SCREEN_29}}" data-target="agendamento-vistoria"><span class="material-symbols-outlined text-[16px]">assignment_turned_in</span><span>Agendar Vistoria</span></a></div>
+</div>
+</div>
+<!-- CARD 2: Apartamento Faria Lima (Itaim Bibi, SP) -->
+<div class="group bg-surface-container-lowest rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden border border-surface-container-high relative">
+<div class="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+            Disponível
+          </span>
+</div>
+<button class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur hover:bg-surface-container-lowest text-on-surface hover:text-error transition-colors flex items-center justify-center shadow" title="Salvar Favorito" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img alt="Apartamento reformado na Faria Lima" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYT6m1gZ2t_RcnMQDXzfwiGDmHboxkD7CYt4NNMS3LkQAL-4n78Tg5rzpKIdKvrBP4MeIgEPLl_YitDYnCZtmM_jyQxqt7gB9isbm5HTNjBBZ-A1VlQWcsrGSoY9MIV1LpdHGdkSFH7GgnRz8DN8SM9tc2EseDpuyEqQXZumING66tOwF5umNBH4yfkuBffGr5WJkHFq7RkXTaKw49367XHx6asR2MlHAZC4NFan4">
+<div class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm">
+            #REF-4920
+          </div>
+<div class="absolute bottom-2 right-2 bg-primary-container/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">photo_library</span> 16 fotos
+          </div>
+</div>
+<div class="p-space-lg flex flex-col justify-between flex-1 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">R$ 3.850,00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/mês</span>
+</div>
+<span class="text-[11px] font-label-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Cond.: R$ 680</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span>IPTU: R$ 180/mês</span>
+<span>•</span>
+<span class="text-secondary font-medium">Contrato 30 meses</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mt-1 font-bold">
+              Apartamento Reformado na Faria Lima
+            </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0">location_on</span>
+<span class="truncate">Itaim Bibi, São Paulo - SP</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-1 py-2 px-2 bg-surface-container-low rounded-xl text-center border border-surface-container-high">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">bed</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">2 Quartos</span>
+<span class="text-[10px] text-on-surface-variant">Armários</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">shower</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">2 Banh.</span>
+<span class="text-[10px] text-on-surface-variant">Suíte</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">square_foot</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">78 m²</span>
+<span class="text-[10px] text-on-surface-variant">Privativo</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">directions_car</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">1 Vaga</span>
+<span class="text-[10px] text-on-surface-variant">Fixa</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">balcony</span> Varanda Envidraçada
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">ac_unit</span> Ar Condicionado
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">badge</span> Portaria 24h
+            </span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high grid grid-cols-2 gap-space-xs"><a class="py-2.5 px-space-xs rounded-xl bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md text-center transition-colors shadow-sm flex items-center justify-center gap-1" href="{{DATA:SCREEN:SCREEN_33}}"><span>Ver Detalhes</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="py-2.5 px-space-xs rounded-xl bg-secondary/10 hover:bg-secondary text-secondary hover:text-on-secondary text-label-md font-label-md text-center transition-colors flex items-center justify-center gap-1 font-semibold" href="{{DATA:SCREEN:SCREEN_29}}" data-target="agendamento-vistoria"><span class="material-symbols-outlined text-[16px]">assignment_turned_in</span><span>Agendar Vistoria</span></a></div>
+</div>
+</div>
+<!-- CARD 3: Cobertura Duplex Vista Mar (Ondina, Salvador - BA) -->
+<div class="group bg-surface-container-lowest rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden border border-surface-container-high relative">
+<div class="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+            Disponível
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur text-primary font-label-sm text-label-sm shadow font-semibold">
+            Vista Panorâmica
+          </span>
+</div>
+<button class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur hover:bg-surface-container-lowest text-on-surface hover:text-error transition-colors flex items-center justify-center shadow" title="Salvar Favorito" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img alt="Cobertura Duplex Vista Mar Salvador" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC19GdBHsSon6JaaYdgo5PKOJhyil4AYoc5UxAxV77qhAcM4Y02hx6J4mIOgaA-vEVxs0CZEvAatGWv293GGdjWNdTAwAdgRmwwxlDj0AOR7EIL6OWC8qb9XumE3U_ldoQUEvsOXoxCzf0LmSZv0OvuuMRvVEV02_22NxpGdxzEMTIIHubaXc9bjwVyK2EA0M_KHjxhrXYRjYRbSCgjobF3QqTs_R5ynqKpyQyqzWLl">
+<div class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm">
+            #REF-7712
+          </div>
+<div class="absolute bottom-2 right-2 bg-primary-container/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">photo_library</span> 28 fotos
+          </div>
+</div>
+<div class="p-space-lg flex flex-col justify-between flex-1 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">R$ 7.200,00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/mês</span>
+</div>
+<span class="text-[11px] font-label-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Cond.: R$ 920</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span>IPTU: R$ 340/mês</span>
+<span>•</span>
+<span class="text-secondary font-medium">Frente Mar</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mt-1 font-bold">
+              Cobertura Duplex Vista Mar
+            </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0">location_on</span>
+<span class="truncate">Ondina, Salvador - BA</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-1 py-2 px-2 bg-surface-container-low rounded-xl text-center border border-surface-container-high">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">bed</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">4 Quartos</span>
+<span class="text-[10px] text-on-surface-variant">2 suítes</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">shower</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">3 Banh.</span>
+<span class="text-[10px] text-on-surface-variant">Lavabo</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">square_foot</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">185 m²</span>
+<span class="text-[10px] text-on-surface-variant">Duplex</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">directions_car</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">3 Vagas</span>
+<span class="text-[10px] text-on-surface-variant">Livres</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">pool</span> Piscina Privativa
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">outdoor_grill</span> Churrasqueira
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">chair</span> Mobiliado
+            </span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high grid grid-cols-2 gap-space-xs"><a class="py-2.5 px-space-xs rounded-xl bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md text-center transition-colors shadow-sm flex items-center justify-center gap-1" href="{{DATA:SCREEN:SCREEN_33}}"><span>Ver Detalhes</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="py-2.5 px-space-xs rounded-xl bg-secondary/10 hover:bg-secondary text-secondary hover:text-on-secondary text-label-md font-label-md text-center transition-colors flex items-center justify-center gap-1 font-semibold" href="{{DATA:SCREEN:SCREEN_29}}" data-target="agendamento-vistoria"><span class="material-symbols-outlined text-[16px]">assignment_turned_in</span><span>Agendar Vistoria</span></a></div>
+</div>
+</div>
+<!-- CARD 4: Sala Comercial Edifício Tower Corporate (Alphaville, Barueri - SP) -->
+<div class="group bg-surface-container-lowest rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden border border-surface-container-high relative">
+<div class="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+            Disponível
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm shadow">
+            Comercial
+          </span>
+</div>
+<button class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur hover:bg-surface-container-lowest text-on-surface hover:text-error transition-colors flex items-center justify-center shadow" title="Salvar Favorito" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img alt="Sala Comercial Edifício Tower Corporate" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjDPoCgFnZQJVUZ7Z4RyPFQNJRio7d_y4rpe34DNDhsh9vXixPPyJcqjVwsKpwQOnW7yELwnoF-X99oziP7c5YRzpvBop_R9BfOs3jHb9NxDEp13v5gWafsQuq-8Dc-QsKXBEQq2v_QZ0lEHCqS1cVemMmkE4SO2decBppDgRk5WqpLXzWgnv93VbBtHH6HL6Z_m2OGLl_bvXqp-Jnh8rktiIseB3gV0TwczmbHK3l">
+<div class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm">
+            #REF-3105
+          </div>
+<div class="absolute bottom-2 right-2 bg-primary-container/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">photo_library</span> 12 fotos
+          </div>
+</div>
+<div class="p-space-lg flex flex-col justify-between flex-1 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">R$ 2.900,00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/mês</span>
+</div>
+<span class="text-[11px] font-label-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Cond.: R$ 450</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span>IPTU: R$ 130/mês</span>
+<span>•</span>
+<span class="text-secondary font-medium">Pronto para Ocupar</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mt-1 font-bold">
+              Sala Comercial Ed. Tower Corporate
+            </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0">location_on</span>
+<span class="truncate">Alphaville, Barueri - SP</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-1 py-2 px-2 bg-surface-container-low rounded-xl text-center border border-surface-container-high">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">domain</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Conjunto</span>
+<span class="text-[10px] text-on-surface-variant">10º Andar</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">shower</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">1 Banh.</span>
+<span class="text-[10px] text-on-surface-variant">Privativo</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">square_foot</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">45 m²</span>
+<span class="text-[10px] text-on-surface-variant">Livre</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">directions_car</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">1 Vaga</span>
+<span class="text-[10px] text-on-surface-variant">Valet</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">layers</span> Piso Elevado
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">cable</span> Fiação Estruturada
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">meeting_room</span> Recepção Executiva
+            </span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high grid grid-cols-2 gap-space-xs"><a class="py-2.5 px-space-xs rounded-xl bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md text-center transition-colors shadow-sm flex items-center justify-center gap-1" href="{{DATA:SCREEN:SCREEN_33}}"><span>Ver Detalhes</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="py-2.5 px-space-xs rounded-xl bg-secondary/10 hover:bg-secondary text-secondary hover:text-on-secondary text-label-md font-label-md text-center transition-colors flex items-center justify-center gap-1 font-semibold" href="{{DATA:SCREEN:SCREEN_29}}" data-target="agendamento-vistoria"><span class="material-symbols-outlined text-[16px]">assignment_turned_in</span><span>Agendar Vistoria</span></a></div>
+</div>
+</div>
+<!-- CARD 5: Sobrado Familiar com Jardim (Jardins, São Paulo - SP) -->
+<div class="group bg-surface-container-lowest rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden border border-surface-container-high relative">
+<div class="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+            Disponível
+          </span>
+</div>
+<button class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur hover:bg-surface-container-lowest text-on-surface hover:text-error transition-colors flex items-center justify-center shadow" title="Salvar Favorito" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img alt="Sobrado Familiar com Jardim" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUcXKM6_kqczAT13nFcSCLl7ZvSDEyTUi5-iNNGLzSt_tpNa1cdQU8Q1MFxU9-cOpzR01jzIdcD7wVASATEQuVLtb8WT4-vl6ra0iMX-jy4sffFV1tBaMg1HbHXek2k7ZpjVVRatyPYnU-P-_8CLkBsR3pn-DL-VnWeqMRr5_EP9_v9DQzKB_cg1lpm7vebUy7jsjfg2hzmXqpyWT5q4jORwBaS_4YtJFmH85-jJGH">
+<div class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm">
+            #REF-5520
+          </div>
+<div class="absolute bottom-2 right-2 bg-primary-container/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">photo_library</span> 24 fotos
+          </div>
+</div>
+<div class="p-space-lg flex flex-col justify-between flex-1 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">R$ 8.500,00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/mês</span>
+</div>
+<span class="text-[11px] font-label-sm text-secondary bg-secondary-fixed/30 px-2 py-0.5 rounded">Garantia Imob</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span>IPTU: R$ 410/mês</span>
+<span>•</span>
+<span class="text-secondary font-medium">Isento de Condomínio</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mt-1 font-bold">
+              Sobrado Familiar com Jardim
+            </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0">location_on</span>
+<span class="truncate">Jardins, São Paulo - SP</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-1 py-2 px-2 bg-surface-container-low rounded-xl text-center border border-surface-container-high">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">bed</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">3 Quartos</span>
+<span class="text-[10px] text-on-surface-variant">1 suíte</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">shower</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">3 Banh.</span>
+<span class="text-[10px] text-on-surface-variant">Reformados</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">square_foot</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">160 m²</span>
+<span class="text-[10px] text-on-surface-variant">Terreno</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">directions_car</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">2 Vagas</span>
+<span class="text-[10px] text-on-surface-variant">Garagem</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">yard</span> Quintal Amplo
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">fireplace</span> Lareira
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">shield</span> Segurança 24h
+            </span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high grid grid-cols-2 gap-space-xs"><a class="py-2.5 px-space-xs rounded-xl bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md text-center transition-colors shadow-sm flex items-center justify-center gap-1" href="{{DATA:SCREEN:SCREEN_33}}"><span>Ver Detalhes</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="py-2.5 px-space-xs rounded-xl bg-secondary/10 hover:bg-secondary text-secondary hover:text-on-secondary text-label-md font-label-md text-center transition-colors flex items-center justify-center gap-1 font-semibold" href="{{DATA:SCREEN:SCREEN_29}}" data-target="agendamento-vistoria"><span class="material-symbols-outlined text-[16px]">assignment_turned_in</span><span>Agendar Vistoria</span></a></div>
+</div>
+</div>
+<!-- CARD 6: Studio Compacto & Moderno (Bela Vista, São Paulo - SP) -->
+<div class="group bg-surface-container-lowest rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden border border-surface-container-high relative">
+<div class="absolute top-3 left-3 z-10 flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+            Disponível
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur text-primary font-label-sm text-label-sm shadow font-semibold">
+            Mobiliado
+          </span>
+</div>
+<button class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur hover:bg-surface-container-lowest text-on-surface hover:text-error transition-colors flex items-center justify-center shadow" title="Salvar Favorito" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite_border</span>
+</button>
+<div class="relative w-full h-56 bg-surface-container overflow-hidden">
+<img alt="Studio Compacto &amp; Moderno" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfn1k8QvS6iPyD5G-Cb4BXVL1IFMApyWRUADUB8M9y_wbjHDdh0wm8RIi9iAvEkVBwjP7678VDk6HoRnsTW7rSgWKtaQxpWy80AWDdaHeXQw8AHJAYU5VcCBQm1foQJt7ft4Ei7q4IjTjoVUIkYv2udDy_HjzZIQre7iEwCOBnjKsr16oosXBK6sktFwJu8IpdZhFTJy2guAXIF-8cY5xRcj8bsUiWZZ7B85l2GqZE">
+<div class="absolute bottom-2 left-2 bg-primary/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm">
+            #REF-1889
+          </div>
+<div class="absolute bottom-2 right-2 bg-primary-container/80 backdrop-blur-sm text-on-primary px-2 py-0.5 rounded font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">photo_library</span> 14 fotos
+          </div>
+</div>
+<div class="p-space-lg flex flex-col justify-between flex-1 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-md text-headline-md text-primary font-bold">R$ 2.100,00</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/mês</span>
+</div>
+<span class="text-[11px] font-label-sm text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded">Cond.: R$ 380</span>
+</div>
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span>IPTU: R$ 90/mês</span>
+<span>•</span>
+<span class="text-secondary font-medium">Excelente Custo-Benefício</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary group-hover:text-secondary transition-colors mt-1 font-bold">
+              Studio Compacto &amp; Moderno
+            </h3>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0">location_on</span>
+<span class="truncate">Bela Vista, São Paulo - SP</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-1 py-2 px-2 bg-surface-container-low rounded-xl text-center border border-surface-container-high">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">bed</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">1 Quarto</span>
+<span class="text-[10px] text-on-surface-variant">Integrado</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">shower</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">1 Banh.</span>
+<span class="text-[10px] text-on-surface-variant">Blindex</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">square_foot</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">36 m²</span>
+<span class="text-[10px] text-on-surface-variant">Compacto</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[18px] text-secondary">directions_car</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">1 Vaga</span>
+<span class="text-[10px] text-on-surface-variant">Rotativa</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">check</span> 100% Mobiliado
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">subway</span> Próx. ao Metrô
+            </span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface text-[11px] font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-secondary">work</span> Coworking no Prédio
+            </span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high grid grid-cols-2 gap-space-xs"><a class="py-2.5 px-space-xs rounded-xl bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md text-center transition-colors shadow-sm flex items-center justify-center gap-1" href="{{DATA:SCREEN:SCREEN_33}}"><span>Ver Detalhes</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a><a class="py-2.5 px-space-xs rounded-xl bg-secondary/10 hover:bg-secondary text-secondary hover:text-on-secondary text-label-md font-label-md text-center transition-colors flex items-center justify-center gap-1 font-semibold" href="{{DATA:SCREEN:SCREEN_29}}" data-target="agendamento-vistoria"><span class="material-symbols-outlined text-[16px]">assignment_turned_in</span><span>Agendar Vistoria</span></a></div>
+</div>
+</div>
+</div>
+<!-- Paginação & Ação de Carregar Mais Imóveis -->
+<div class="flex flex-col items-center gap-space-md pt-space-xs">
+<button class="px-space-xl py-3 rounded-xl border border-secondary text-secondary hover:bg-secondary/10 font-label-lg text-label-lg font-semibold flex items-center gap-2 transition-all shadow-sm active:scale-98">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+<span>Carregar Mais Imóveis</span>
+</button>
+<div class="w-full flex flex-col sm:flex-row items-center justify-between gap-space-md bg-surface-container-lowest p-space-md rounded-2xl border border-surface-container-high shadow-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+      Mostrando <strong class="text-primary font-semibold">1 - 6</strong> de <strong class="text-primary font-semibold">24</strong> imóveis disponíveis
+    </span>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-low disabled:opacity-40 transition-colors" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold shadow-sm" type="button">1</button>
+<button class="w-9 h-9 rounded-lg text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors" type="button">2</button>
+<button class="w-9 h-9 rounded-lg text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors" type="button">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="px-3 h-9 rounded-lg text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors" type="button">Última (4)</button>
+<button class="p-2 rounded-lg border border-surface-container-highest text-on-surface-variant hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Depoimentos & Segurança (Social Proof & Institutional Credibility) -->
+<section class="w-full px-margin py-16 bg-surface-container-low border-t border-b border-surface-container-high">
+<div class="max-w-7xl mx-auto flex flex-col gap-10">
+<div class="text-center max-w-2xl mx-auto flex flex-col gap-2">
+<span class="text-secondary font-label-sm uppercase tracking-wider font-semibold">Depoimentos &amp; Confiança</span>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">Quem usa a ImobGestão recomenda</h2>
+<p class="text-body-md text-on-surface-variant">Descubra a opinião de quem já alugou ou administra imóveis com total tranquilidade.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Depoimento 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-center text-amber-500 gap-0.5">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="text-body-md text-on-surface italic">
+            "A vistoria de entrada foi impressionante de tão detalhada. Cada detalhe registrado em fotos no aplicativo evitou qualquer dor de cabeça na entrega das chaves."
+          </p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-surface-container-high">
+<div class="w-10 h-10 rounded-full bg-secondary/20 text-secondary flex items-center justify-center font-bold">
+            MS
+          </div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Mariana Silveira</div>
+<div class="text-[12px] text-on-surface-variant">Inquilina em Salvador, BA</div>
+</div>
+</div>
+</div>
+<!-- Depoimento 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-center text-amber-500 gap-0.5">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="text-body-md text-on-surface italic">
+            "Tenho 5 apartamentos alugados pela plataforma. O repasse das faturas cai rigorosamente no dia correto e os chamados de manutenção são resolvidos pelo sistema."
+          </p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-surface-container-high">
+<div class="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold">
+            RC
+          </div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Roberto Cardoso</div>
+<div class="text-[12px] text-on-surface-variant">Proprietário em São Paulo, SP</div>
+</div>
+</div>
+</div>
+<!-- Depoimento 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-surface-container-high shadow-sm flex flex-col justify-between gap-4">
+<div class="flex flex-col gap-3">
+<div class="flex items-center text-amber-500 gap-0.5">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="text-body-md text-on-surface italic">
+            "Aprovação do crédito sem fiador em minutos e assinatura do contrato pelo WhatsApp. Entrei no imóvel em 3 dias úteis. Processo impecável!"
+          </p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-surface-container-high">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold">
+            FL
+          </div>
+<div>
+<div class="font-label-md text-label-md font-semibold text-primary">Fernando Lima</div>
+<div class="text-[12px] text-on-surface-variant">Locatário em Barueri, SP</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Institutional Banner / CTA & Lead Capture -->
+<section class="w-full px-margin py-12 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-3xl p-space-lg lg:p-space-xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-space-lg relative overflow-hidden border border-primary">
+<div class="absolute -right-10 -bottom-10 w-72 h-72 bg-secondary/20 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start gap-space-md z-10 max-w-2xl">
+<div class="w-14 h-14 rounded-2xl bg-secondary text-on-secondary flex items-center justify-center shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[32px]">real_estate_agent</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<h3 class="font-headline-md text-2xl font-bold text-on-primary">
+            Quer anunciar ou gerenciar seus imóveis?
+          </h3>
+<p class="font-body-md text-body-md text-primary-fixed leading-relaxed">
+            Cadastre seu imóvel na ImobGestão com taxa reduzida, garantia de aluguel pontual, gestão completa de vistorias e suporte jurídico especializado.
+          </p>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm shrink-0 z-10 w-full md:w-auto">
+<a href="{{DATA:SCREEN:SCREEN_18}}" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-lg bg-secondary text-white font-label-lg hover:bg-secondary/90 transition-all font-semibold shadow-sm">Cadastrar Imóvel</a>
+<button class="w-full sm:w-auto px-space-md py-3 rounded-xl bg-surface-container-highest/20 hover:bg-surface-container-highest/30 text-on-primary font-label-md text-label-md text-center transition-colors border border-on-primary/10 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Falar com Especialista</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Footer Institucional Completo -->
+<footer class="w-full bg-primary-container text-on-primary border-t border-primary/40 py-8 px-gutter"><div class="max-w-7xl mx-auto flex flex-col gap-8"><div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-primary/60"><div class="flex items-center gap-space-sm"><img alt="ImobGestao Logo" class="h-8 w-auto object-contain brightness-110" src="https://lh3.googleusercontent.com/aida/ALJJyrBDhRS-HvKNfDdxpeLbLCLb97hK7kmehDeIvrLZVnIeD_FMfsIxEV4Yb1QvYwwj-cO_Lz2jYvxMmlTwHh_JWHIgOApCQ3aV7AeCkFd1xqxQhwU2aZh5qCuzzgZJIuGRjcVztEFEyH05UsyJK0VMQm4x_AiTgw85NHzqsqA_i5xUnFKyYUjVqvbHhtaYzaU5Uq1xJ16V8tbVG-uTntJF63l_5MPTtCLjggGMQXaClpPQYg"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-primary tracking-tight font-bold leading-none">ImobGestão</span><span class="font-label-sm text-label-sm text-secondary-fixed tracking-wider uppercase">Locação &amp; Gestão</span></div></div><div class="flex flex-wrap items-center justify-center gap-6 text-body-sm text-primary-fixed"><a class="hover:text-white transition-colors" href="#catalogo-imoveis">Imóveis</a><a class="hover:text-white transition-colors" href="{{DATA:SCREEN:SCREEN_14}}">Minhas Faturas</a><a class="hover:text-white transition-colors" href="{{DATA:SCREEN:SCREEN_29}}">Vistorias</a><a class="hover:text-white transition-colors" href="{{DATA:SCREEN:SCREEN_7}}">Manutenção</a><a class="hover:text-white transition-colors" href="{{DATA:SCREEN:SCREEN_18}}">Cadastrar Imóvel</a><a class="hover:text-white transition-colors" href="{{DATA:SCREEN:SCREEN_24}}">Entrar / Acesso</a></div></div><div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-on-primary-container"><p>© 2025 ImobGestão Tecnologia Imobiliária. Todos os direitos reservados.</p><div class="flex items-center gap-4"><a class="hover:text-white transition-colors" href="#">Termos de Uso</a><span>•</span><a class="hover:text-white transition-colors" href="#">Privacidade</a><span>•</span><a class="hover:text-white transition-colors" href="#">Suporte</a></div></div></div></footer>
+</div></main></div>
+
+
+
+
+
+</body></html>
